@@ -8,18 +8,18 @@ import { useCart, cartKey, formatSelections } from '@/components/CartContext';
 import { formatINR } from '@/lib/utils';
 import { INDIAN_STATES } from '@/lib/indianStates';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const INK = '#24052F';           // deep plum text
-const INK_SOFT = '#7A6685';      // muted plum-gray
-const PURPLE = '#4B087A';        // royal purple (headings, prices, links)
-const GOLD = '#F7B900';          // main buttons
-const WASH = '#F3E6F8';          // very light lavender fill
-const LINE = '#D9B4E8';          // lavender borders
-const PAPER = '#FFF5E8';         // ivory
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+const INK = '#0B0508';           // main text
+const INK_SOFT = '#6B5A62';      // secondary text
+const DEEP_PINK = '#C2185B';     // headings, prices, links
+const PINK = '#FF4F9A';          // main buttons
+const WASH = '#FFF0F6';          // very light pink fill
+const LINE = '#F7A8C8';          // soft pink borders
+const PAPER = '#FFFFFF';         // background
 const RUST = '#B0503A';          // kept as-is: errors need to read as warnings
 const RUST_WASH = '#FBEAE6';
-const PURPLE_DISABLED = '#B9A0C9'; // muted purple for the disabled Apply button
-const GOLD_DISABLED = '#EBD9A0';   // muted gold for the disabled submit button
+const DEEP_PINK_DISABLED = '#D9A3B8'; // muted pink for the disabled Apply button
+const PINK_DISABLED = '#FFC4DA';      // muted pink for the disabled submit button
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 const inputClass =
@@ -28,7 +28,7 @@ const inputStyle = { border: `1px solid ${LINE}`, borderRadius: '3px', color: IN
 
 const sectionHeadClass = 'text-[11px] font-medium uppercase tracking-[0.18em] mb-4';
 
-function SSRKInput({ placeholder, type = 'text', value, onChange, autoComplete, inputMode, maxLength }) {
+function ShaanaInput({ placeholder, type = 'text', value, onChange, autoComplete, inputMode, maxLength }) {
   return (
     <input
       type={type}
@@ -321,10 +321,10 @@ export default function CheckoutPage() {
           key: orderData.keyId,
           amount: orderData.order.amount,
           currency: 'INR',
-          name: 'Luxshia Fashion Boutique',
+          name: 'Shaana Designer Boutique',
           order_id: orderData.order.id,
           prefill: { name: form.name, contact: form.phone, email: form.email },
-          theme: { color: '#4B087A' },
+          theme: { color: DEEP_PINK },
           handler: async function (response) {
             // Fast path — if this fails or never runs, the webhook creates
             // the same order server-side. /api/orders is idempotent on
@@ -415,7 +415,7 @@ export default function CheckoutPage() {
     <div className="max-w-4xl mx-auto px-5 sm:px-8 py-8 sm:py-14" style={{ background: PAPER }}>
       <Script src="https://checkout.razorpay.com/v1/checkout.js" strategy="afterInteractive" />
 
-      <h1 className="text-[24px] sm:text-[28px] mb-7" style={{ fontFamily: FONT_SERIF, color: PURPLE }}>
+      <h1 className="text-[24px] sm:text-[28px] mb-7" style={{ fontFamily: FONT_SERIF, color: DEEP_PINK }}>
         Checkout
       </h1>
 
@@ -424,8 +424,8 @@ export default function CheckoutPage() {
           className="text-xs py-2.5 px-4 mb-6"
           style={{ background: WASH, color: INK_SOFT, borderRadius: '3px' }}
         >
-          Add <strong style={{ color: PURPLE }}>{formatINR(amountToFreeShipping)}</strong> more to get{' '}
-          <strong style={{ color: PURPLE }}>free shipping</strong>
+          Add <strong style={{ color: DEEP_PINK }}>{formatINR(amountToFreeShipping)}</strong> more to get{' '}
+          <strong style={{ color: DEEP_PINK }}>free shipping</strong>
         </div>
       )}
 
@@ -441,13 +441,13 @@ export default function CheckoutPage() {
       <div className="flex flex-col gap-8 sm:grid sm:grid-cols-2 sm:gap-12">
 
         <div>
-          <p className={sectionHeadClass} style={{ color: PURPLE }}>Shipping Details</p>
+          <p className={sectionHeadClass} style={{ color: DEEP_PINK }}>Shipping Details</p>
           <div className="space-y-3">
-            <SSRKInput placeholder="Full Name *" autoComplete="name" value={form.name} onChange={(e) => update('name', e.target.value)} />
-            <SSRKInput placeholder="Phone Number *" type="tel" inputMode="numeric" autoComplete="tel" value={form.phone} onChange={(e) => update('phone', e.target.value)} />
-            <SSRKInput placeholder="Email (optional)" type="email" autoComplete="email" value={form.email} onChange={(e) => update('email', e.target.value)} />
-            <SSRKInput placeholder="Address Line 1 *" autoComplete="address-line1" value={form.line1} onChange={(e) => update('line1', e.target.value)} />
-            <SSRKInput placeholder="Address Line 2" autoComplete="address-line2" value={form.line2} onChange={(e) => update('line2', e.target.value)} />
+            <ShaanaInput placeholder="Full Name *" autoComplete="name" value={form.name} onChange={(e) => update('name', e.target.value)} />
+            <ShaanaInput placeholder="Phone Number *" type="tel" inputMode="numeric" autoComplete="tel" value={form.phone} onChange={(e) => update('phone', e.target.value)} />
+            <ShaanaInput placeholder="Email (optional)" type="email" autoComplete="email" value={form.email} onChange={(e) => update('email', e.target.value)} />
+            <ShaanaInput placeholder="Address Line 1 *" autoComplete="address-line1" value={form.line1} onChange={(e) => update('line1', e.target.value)} />
+            <ShaanaInput placeholder="Address Line 2" autoComplete="address-line2" value={form.line2} onChange={(e) => update('line2', e.target.value)} />
             <div className="grid grid-cols-2 gap-3">
               <input
                 placeholder="City *"
@@ -495,7 +495,7 @@ export default function CheckoutPage() {
         <div className="flex flex-col gap-8">
 
           <div>
-            <p className={sectionHeadClass} style={{ color: PURPLE }}>Order Summary</p>
+            <p className={sectionHeadClass} style={{ color: DEEP_PINK }}>Order Summary</p>
 
             <div className="space-y-1.5 max-h-48 overflow-y-auto pr-1">
               {items.map((i) => {
@@ -546,8 +546,8 @@ export default function CheckoutPage() {
                     disabled={applyDisabled}
                     className="px-4 text-sm shrink-0 transition-colors disabled:cursor-not-allowed"
                     style={{
-                      border: `1px solid ${applyDisabled ? PURPLE_DISABLED : PURPLE}`,
-                      color: applyDisabled ? PURPLE_DISABLED : PURPLE,
+                      border: `1px solid ${applyDisabled ? DEEP_PINK_DISABLED : DEEP_PINK}`,
+                      color: applyDisabled ? DEEP_PINK_DISABLED : DEEP_PINK,
                       background: PAPER,
                       borderRadius: '3px',
                     }}
@@ -557,7 +557,7 @@ export default function CheckoutPage() {
                 )}
               </div>
               {appliedCoupon && (
-                <p className="text-xs mt-1.5" style={{ color: PURPLE }}>
+                <p className="text-xs mt-1.5" style={{ color: DEEP_PINK }}>
                   {appliedCoupon} applied. You saved {formatINR(discount)}
                 </p>
               )}
@@ -571,7 +571,7 @@ export default function CheckoutPage() {
                 <span>{formatINR(subtotal)}</span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between" style={{ color: PURPLE }}>
+                <div className="flex justify-between" style={{ color: DEEP_PINK }}>
                   <span>Discount{appliedCoupon ? ` (${appliedCoupon})` : ''}</span>
                   <span>−{formatINR(discount)}</span>
                 </div>
@@ -584,7 +584,7 @@ export default function CheckoutPage() {
                     : shippingLoading
                       ? <span style={{ color: INK_SOFT, opacity: 0.6 }}>Calculating…</span>
                       : shipping === 0
-                        ? <span style={{ color: PURPLE }}>Free</span>
+                        ? <span style={{ color: DEEP_PINK }}>Free</span>
                         : shipping !== null
                           ? formatINR(shipping)
                           : <span style={{ color: INK_SOFT, opacity: 0.6 }}>—</span>
@@ -595,21 +595,21 @@ export default function CheckoutPage() {
 
             <div className="flex justify-between mt-3 pt-3 text-base" style={{ borderTop: `1px solid ${LINE}` }}>
               <span style={{ color: INK }}>Total</span>
-              <span style={{ color: PURPLE, fontFamily: FONT_SERIF }}>
+              <span style={{ color: DEEP_PINK, fontFamily: FONT_SERIF }}>
                 {deliverable && total !== null ? formatINR(total) : '—'}
               </span>
             </div>
           </div>
 
           <div>
-            <p className={sectionHeadClass} style={{ color: PURPLE }}>Payment Method</p>
+            <p className={sectionHeadClass} style={{ color: DEEP_PINK }}>Payment Method</p>
             <label className="flex items-center gap-3 text-sm cursor-pointer" style={{ color: INK }}>
               <input
                 type="radio"
                 checked={paymentMethod === 'razorpay'}
                 onChange={() => setPaymentMethod('razorpay')}
                 className="w-4 h-4"
-                style={{ accentColor: PURPLE }}
+                style={{ accentColor: DEEP_PINK }}
               />
               Pay Online (Cards / UPI / Netbanking)
             </label>
@@ -620,7 +620,7 @@ export default function CheckoutPage() {
             disabled={placeOrderDisabled}
             className="w-full py-3.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed"
             style={{
-              background: placeOrderDisabled ? GOLD_DISABLED : GOLD,
+              background: placeOrderDisabled ? PINK_DISABLED : PINK,
               color: INK,
               borderRadius: '4px',
             }}

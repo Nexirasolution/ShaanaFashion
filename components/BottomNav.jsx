@@ -6,13 +6,13 @@ import { Home, ClipboardList, Heart, ShoppingBag } from 'lucide-react';
 import { useCart } from '@/components/CartContext';
 import { useWishlist } from '@/components/WhishlistContext';
 
-// Design tokens — peach + coffee system: a light peach/cream field, a deep
-// coffee tone for the default/active label and icon color, and a warm
-// coffee accent reserved for the active indicator and badges.
-const PEACH = '#F4E8E3';        // background — light peach/cream
-const COFFEE_LIGHT = '#D9946A'; // accent — active underline, badge
-const COFFEE_DARK = '#4A3226';  // icon + label color (dark, for contrast on light bg)
-const LINE = 'rgba(74,50,38,0.12)';       // hairline top border
+// Design tokens: Shaana black / pink / white system: a blush white field, near
+// black for the icon and label color, and a deep pink accent reserved for the
+// active indicator and badges.
+const PEACH = '#FFF7FA';        // background: blush white
+const COFFEE_LIGHT = '#C2185B'; // accent: active underline, badge (deep pink)
+const COFFEE_DARK = '#111111';  // icon + label color (near black)
+const LINE = 'rgba(194,24,91,0.15)';      // hairline top border
 
 const NAV_ITEMS = [
   { href: '/', label: 'Home', icon: Home },

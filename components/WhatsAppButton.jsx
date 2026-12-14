@@ -3,7 +3,7 @@
 import { useState } from 'react';
 
 export default function WhatsAppButton({
-  phone = '918807303036',
+  phone = '918438251806',
   message = "Hi! I'd like to know more about your products.",
 }) {
   const [hovered, setHovered] = useState(false);

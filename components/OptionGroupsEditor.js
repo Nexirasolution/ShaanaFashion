@@ -2,13 +2,13 @@
 
 import { Plus, Trash2, X } from 'lucide-react';
 
-// Same royal purple / gold / ivory tokens as ProductForm.
-const INK = '#24052F';
-const INK_SOFT = '#6E5A7C';
-const PURPLE = '#4B087A';
-const WASH = '#F6EAF9';
-const LINE = '#D9B4E8';
-const PAPER = '#FFF5E8';
+// Same black / pink / white tokens as ProductForm.
+const INK = '#111111';
+const INK_SOFT = '#6B5A62';
+const PURPLE = '#C2185B';
+const WASH = '#FFEAF3';
+const LINE = '#F8C8DC';
+const PAPER = '#FFF7FA';
 
 const inputStyle = {
   border: `1px solid ${LINE}`,

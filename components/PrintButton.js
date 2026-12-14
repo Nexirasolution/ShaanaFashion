@@ -1,8 +1,8 @@
 'use client';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const GOLD = '#F7B900'; // buttons
-const INK = '#24052F';  // deep purple text on gold
+// Shaana Designer Boutique palette: #FF4F9A #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+const PINK = '#FF4F9A'; // buttons
+const INK = '#0B0508';  // near-black text on pink
 
 export default function PrintButton({ label = 'Print / Save as PDF' }) {
   return (
@@ -10,7 +10,7 @@ export default function PrintButton({ label = 'Print / Save as PDF' }) {
       <button
         onClick={() => window.print()}
         className="rounded-full px-7 py-2.5 text-sm font-semibold tracking-wide transition hover:brightness-95"
-        style={{ background: GOLD, color: INK }}
+        style={{ background: PINK, color: INK }}
       >
         {label}
       </button>

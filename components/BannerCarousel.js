@@ -5,12 +5,12 @@ import Link from 'next/link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 // Design tokens: shared with Navbar / CouponMarquee for a consistent system
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const PURPLE = '#4B087A';   // royal purple, primary brand
-const GOLD = '#F7B900';     // buttons and premium details
-const HAIRLINE = '#D9B4E8'; // soft lavender borders
-const PAPER = '#FFF5E8';    // ivory background
-const INK = '#24052F';      // deep purple for icons and text
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
+const PURPLE = '#C2185B';   // deep pink, primary brand
+const GOLD = '#FF5FA2';     // buttons and premium details
+const HAIRLINE = '#F8C8DC'; // soft pink borders
+const PAPER = '#FFF7FA';    // blush white background
+const INK = '#111111';      // near black for icons and text
 
 export default function BannerCarousel({ banners }) {
   const [index, setIndex] = useState(0);
@@ -80,7 +80,7 @@ export default function BannerCarousel({ banners }) {
 
         {count > 1 && (
           <>
-            {/* Arrows: gold buttons with deep purple icons */}
+            {/* Arrows: pink buttons with near black icons */}
             <button
               onClick={() => setIndex((i) => (i - 1 + count) % count)}
               className="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 p-1.5 sm:p-2 rounded-full transition z-10 hover:brightness-95"
@@ -108,8 +108,8 @@ export default function BannerCarousel({ banners }) {
                   style={{
                     height: '3px',
                     width: i === index ? '22px' : '10px',
-                    background: i === index ? GOLD : 'rgba(255,245,232,0.75)',
-                    boxShadow: i === index ? `0 0 0 1px ${PURPLE}66` : '0 0 0 1px rgba(36,5,47,0.2)',
+                    background: i === index ? GOLD : 'rgba(255,247,250,0.75)',
+                    boxShadow: i === index ? `0 0 0 1px ${PURPLE}66` : '0 0 0 1px rgba(0,0,0,0.2)',
                   }}
                   aria-label={`Go to slide ${i + 1}`}
                 />

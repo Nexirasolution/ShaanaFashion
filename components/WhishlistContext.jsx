@@ -4,18 +4,18 @@ import { createContext, useContext, useEffect, useState, useCallback } from 'rea
 import toast from 'react-hot-toast';
 
 const WishlistContext = createContext(null);
-const STORAGE_KEY = 'lfb_wishlist_v1';
+const STORAGE_KEY = 'shaana_wishlist_v1';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #F7A8C8
 const toastStyle = {
   fontSize: '13px',
   fontWeight: 600,
-  color: '#24052F',
-  background: '#FFF5E8',
+  color: '#0B0508',
+  background: '#FFFFFF',
   borderRadius: '4px',
   padding: '10px 14px',
-  boxShadow: '0 2px 12px rgba(36,5,47,0.12)',
-  borderLeft: '3px solid #F7B900',
+  boxShadow: '0 2px 12px rgba(11,5,8,0.12)',
+  borderLeft: '3px solid #FF4F9A',
 };
 
 export function WishlistProvider({ children }) {
@@ -38,13 +38,13 @@ export function WishlistProvider({ children }) {
     setWishlist((prev) => (prev.includes(productId) ? prev : [...prev, productId]));
     toast.success('Added to wishlist', {
       style: toastStyle,
-      iconTheme: { primary: '#4B087A', secondary: '#FFF5E8' },
+      iconTheme: { primary: '#C2185B', secondary: '#FFFFFF' },
     });
   }, []);
 
   const removeFromWishlist = useCallback((productId) => {
     setWishlist((prev) => prev.filter((id) => id !== productId));
-    toast('Removed from wishlist', { icon: '💔', style: { ...toastStyle, borderLeftColor: '#D9B4E8' } });
+    toast('Removed from wishlist', { icon: '💔', style: { ...toastStyle, borderLeftColor: '#F7A8C8' } });
   }, []);
 
   const toggleWishlist = useCallback((productId) => {

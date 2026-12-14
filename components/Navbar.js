@@ -9,21 +9,21 @@ import { useCart } from './CartContext';
 import { useWishlist } from './WhishlistContext';
 import CouponMarquee from './CouponMarquee';
 
-const STORE_NAME = 'Shea Fashions';
+const STORE_NAME = 'Shaana Boutique';
 
 // WhatsApp number that receives bulk enquiries: country code + number, digits only
 // (example: 919876543210). Set NEXT_PUBLIC_WHATSAPP_NUMBER in .env.local, or pass
 // a `whatsappNumber` prop to <Navbar />.
-const DEFAULT_WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919092955054';
+const DEFAULT_WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '918438251806';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
 // Keep these tokens in sync with CouponMarquee.
-const PURPLE = '#4B087A';      // royal purple: hover / active text, dropdown headings
-const INK = '#24052F';         // primary text (deep purple)
-const INK_FAINT = '#6E5A7C';   // secondary text (muted purple-grey)
-const GOLD = '#F7B900';        // buttons, badges, premium accents
-const HAIRLINE = '#D9B4E8';    // soft lavender borders
-const PAPER = '#FFF5E8';       // ivory background
+const PURPLE = '#C2185B';      // deep pink: hover / active text, dropdown headings
+const INK = '#111111';         // primary text (near black)
+const INK_FAINT = '#6B5A62';   // secondary text (muted rose-grey)
+const GOLD = '#FF5FA2';        // buttons, badges, premium accents
+const HAIRLINE = '#F8C8DC';    // soft pink borders
+const PAPER = '#FFF7FA';       // blush white background
 const RUST = '#B0503A';        // form errors
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
@@ -139,7 +139,7 @@ function BulkEnquiryModal({ whatsappNumber, categories, products, onClose }) {
   return (
     <div
       className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center sm:px-4"
-      style={{ background: 'rgba(36,5,47,0.5)' }}
+      style={{ background: 'rgba(0,0,0,0.5)' }}
       onClick={onClose}
       role="dialog"
       aria-modal="true"
@@ -451,15 +451,15 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
             </div>
 
             {/* Center: logo */}
-            <Link href="/" className="flex items-center justify-self-center">
-              <div className="relative w-28 h-28 sm:w-36 sm:h-36">
+            <Link href="/" className="flex items-center justify-self-center py-3">
+              <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden">
                 {/* `sizes` stops Next from generating huge srcset variants for a small logo */}
                 <Image
-                  src="/logo.png"
+                  src="/logo.jpeg"
                   alt={STORE_NAME}
                   fill
                   sizes="(min-width: 640px) 144px, 112px"
-                  className="object-contain"
+                  className="object-cover"
                   priority
                 />
               </div>
@@ -544,13 +544,13 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
             className="flex items-center justify-between px-6 py-4"
             style={{ borderBottom: `1px solid ${HAIRLINE}` }}
           >
-            <div className="relative w-16 h-16">
+            <div className="relative w-16 h-16 rounded-full overflow-hidden">
               <Image
-                src="/logo.png"
+                src="/logo.jpeg"
                 alt={STORE_NAME}
                 fill
                 sizes="64px"
-                className="object-contain"
+                className="object-cover"
               />
             </div>
             <button

@@ -3,18 +3,19 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 
-const GOLD = '#F7B900';       // buttons and premium details
-const PURPLE = '#4B087A';     // royal purple (headings, focus)
-const INK = '#24052F';        // deep plum text
-const INK_SOFT = '#7A6685';   // muted plum-gray
-const LINE = '#D9B4E8';       // lavender borders
+// Shaana Designer Boutique palette
+const PINK = '#FF4F9A';       // buttons and details
+const DEEP_PINK = '#C2185B';  // headings and focus
+const INK = '#0B0508';        // main text
+const INK_SOFT = '#6B5A62';   // secondary text
+const LINE = '#F7A8C8';       // soft pink borders
 
-const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP || '919791368249';
+const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP || '918438251806';
 
 const FALLBACK_PRODUCTS = ['Kurtis', 'Nighties', 'Innerwear', 'Other'];
 
 const inputClass =
-  'w-full px-4 py-3 text-sm bg-transparent outline-none transition-colors focus:border-[#4B087A]';
+  'w-full px-4 py-3 text-sm bg-transparent outline-none transition-colors focus:!border-[#C2185B]';
 
 const inputStyle = { color: INK, border: `1px solid ${LINE}` };
 
@@ -104,11 +105,11 @@ export default function BulkEnquiryPage() {
     <main className="max-w-xl mx-auto px-4 py-10 sm:py-14">
       <h1
         className="text-2xl sm:text-3xl text-center tracking-[2px] uppercase mb-2"
-        style={{ color: PURPLE }}
+        style={{ color: DEEP_PINK }}
       >
         Bulk Order Enquiry
       </h1>
-      <div className="w-12 h-[2px] mx-auto mb-8" style={{ background: GOLD }} />
+      <div className="w-12 h-[2px] mx-auto mb-8" style={{ background: PINK }} />
       <p className="text-center text-sm mb-8" style={{ color: INK_SOFT }}>
         Fill in your details and we&apos;ll get back to you on WhatsApp.
       </p>
@@ -117,7 +118,7 @@ export default function BulkEnquiryPage() {
         onSubmit={onSubmit}
         noValidate
         className="space-y-4 p-5 sm:p-8"
-        style={{ border: `1px solid ${LINE}`, borderTop: `2px solid ${GOLD}` }}
+        style={{ border: `1px solid ${LINE}`, borderTop: `2px solid ${PINK}` }}
       >
         <Field error={errors.name}>
           <input
@@ -217,7 +218,7 @@ export default function BulkEnquiryPage() {
           <label className="flex items-start gap-2.5 text-[13px] cursor-pointer" style={{ color: INK }}>
             <input
               type="checkbox"
-              className="mt-0.5 w-4 h-4 accent-[#4B087A] shrink-0"
+              className="mt-0.5 w-4 h-4 accent-[#C2185B] shrink-0"
               checked={form.agree}
               onChange={(e) => update('agree', e.target.checked)}
             />
@@ -228,7 +229,7 @@ export default function BulkEnquiryPage() {
         <button
           type="submit"
           className="w-full flex items-center justify-center gap-2 py-3.5 text-sm font-semibold tracking-[1.5px] uppercase transition-opacity hover:opacity-85"
-          style={{ background: GOLD, color: INK, borderBottom: `2px solid ${PURPLE}` }}
+          style={{ background: PINK, color: INK, borderBottom: `2px solid ${INK}` }}
         >
           <MessageCircle size={16} strokeWidth={1.75} />
           Submit

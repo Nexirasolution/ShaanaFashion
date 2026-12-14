@@ -12,16 +12,16 @@ import { applyDiscount } from '@/lib/discount';
 import { formatINR } from '@/lib/utils';
 import { NO_SIZE } from '@/lib/noSize';
 
-// Design tokens: same royal purple / gold / ivory system as the rest of the site.
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const INK = '#24052F';          // deep purple for text
-const INK_SOFT = '#6E5A7C';     // muted purple-grey for labels and hints
-const PURPLE = '#4B087A';       // royal purple: headings, focus, outlines, checkboxes
-const GOLD = '#F7B900';         // primary submit button
-const WASH = '#F6EAF9';         // light lavender tint for upload tiles
-const LINE = '#D9B4E8';         // soft lavender borders
-const PAPER = '#FFF5E8';        // ivory background
-const DISABLED_BG = '#EEE2F2';  // read-only / disabled field fill
+// Design tokens: same black / pink / white system as the rest of the site.
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
+const INK = '#111111';          // near black for text
+const INK_SOFT = '#6B5A62';     // muted rose-grey for labels and hints
+const PURPLE = '#C2185B';       // deep pink: headings, focus, outlines, checkboxes
+const GOLD = '#FF5FA2';         // primary submit button
+const WASH = '#FFEAF3';         // light pink tint for upload tiles
+const LINE = '#F8C8DC';         // soft pink borders
+const PAPER = '#FFF7FA';        // blush white background
+const DISABLED_BG = '#F6E3EB';  // read-only / disabled field fill
 
 function emptySize() {
   // price '' = "use the variant price"
@@ -31,7 +31,7 @@ function emptySize() {
 function emptyVariant() {
   return {
     color: '',
-    colorHex: '#4B087A',
+    colorHex: '#C2185B',
     images: [''],
     price: '',
     compareAtPrice: '',
@@ -191,7 +191,7 @@ function ImageSlot({ value, onChange, onRemove, showRemove }) {
           <Upload size={14} style={{ color: PURPLE }} />
         )}
         {uploading && value && (
-          <div className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(255,245,232,0.7)' }}>
+          <div className="absolute inset-0 flex items-center justify-center" style={{ background: 'rgba(255,247,250,0.7)' }}>
             <Loader2 size={14} className="animate-spin" style={{ color: INK }} />
           </div>
         )}
@@ -750,7 +750,7 @@ export default function ProductForm({ initial, productId }) {
                       type="button"
                       onClick={() => removeSizeChartImage(idx)}
                       className="absolute top-1 right-1 w-5 h-5 rounded-full flex items-center justify-center"
-                      style={{ background: 'rgba(36,5,47,0.7)', color: PAPER }}
+                      style={{ background: 'rgba(0,0,0,0.7)', color: PAPER }}
                       aria-label="Remove size chart image"
                     >
                       <X size={12} />

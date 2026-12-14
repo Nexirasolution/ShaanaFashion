@@ -9,15 +9,15 @@ import {
   Receipt
 } from 'lucide-react';
 
-// Design tokens: same royal purple / gold / ivory system as the rest of the site.
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const INK = '#24052F';        // deep purple for text
-const INK_SOFT = '#6E5A7C';   // muted purple-grey for secondary text
-const PURPLE = '#4B087A';     // royal purple: brand name, active nav item
-const GOLD = '#F7B900';       // active item accent
-const WASH = '#F6EAF9';       // hover fill (light lavender tint)
-const LINE = '#D9B4E8';       // soft lavender borders
-const PAPER = '#FFF5E8';      // ivory background
+// Design tokens: same black / pink / white system as the rest of the site.
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
+const INK = '#111111';        // near black for text
+const INK_SOFT = '#6B5A62';   // muted rose-grey for secondary text
+const PURPLE = '#C2185B';     // deep pink: brand name, active nav item
+const GOLD = '#FF5FA2';       // active item accent
+const WASH = '#FFEAF3';       // hover fill (light pink tint)
+const LINE = '#F8C8DC';       // soft pink borders
+const PAPER = '#FFF7FA';      // blush white background
 
 const NAV = [
   { href: '/admin',            label: 'Dashboard',       icon: LayoutDashboard },
@@ -54,7 +54,7 @@ export default function AdminShell({ admin, children }) {
       {open && (
         <div
           className="fixed inset-0 z-40 lg:hidden"
-          style={{ background: 'rgba(36,5,47,0.45)' }}
+          style={{ background: 'rgba(0,0,0,0.45)' }}
           onClick={() => setOpen(false)}
         />
       )}
@@ -76,7 +76,7 @@ export default function AdminShell({ admin, children }) {
         >
           <div className="flex flex-col leading-tight">
             <span className="font-medium text-base" style={{ color: PURPLE }}>
-              Luxshia Fashion Boutique
+              Shaana Boutique
             </span>
             <span
               className="text-[10px] tracking-widest uppercase mt-0.5"
@@ -109,7 +109,7 @@ export default function AdminShell({ admin, children }) {
                   borderRadius: '4px',
                   background: active ? PURPLE : 'transparent',
                   color: active ? PAPER : INK_SOFT,
-                  // thin gold bar on the active item
+                  // thin pink bar on the active item
                   boxShadow: active ? `inset 3px 0 0 ${GOLD}` : 'none',
                 }}
                 onMouseEnter={(e) => {
@@ -167,7 +167,7 @@ export default function AdminShell({ admin, children }) {
             <Menu size={22} />
           </button>
           <span className="font-medium text-base" style={{ color: PURPLE }}>
-            Luxshia Fashion Boutique Admin
+            Shaana Boutique Admin
           </span>
         </header>
 

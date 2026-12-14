@@ -6,13 +6,13 @@ import { useCart, cartKey, formatSelections } from '@/components/CartContext';
 import { formatINR } from '@/lib/utils';
 import { Trash2, ShoppingBag } from 'lucide-react';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const INK = '#24052F';        // deep plum text
-const INK_SOFT = '#7A6685';   // muted plum-gray
-const PURPLE = '#4B087A';     // royal purple (headings, prices)
-const WASH = '#F3E6F8';       // very light lavender fill
-const LINE = '#D9B4E8';       // lavender borders
-const PAPER = '#FFF5E8';      // ivory
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+const INK = '#0B0508';        // main text
+const INK_SOFT = '#6B5A62';   // secondary text
+const DEEP_PINK = '#C2185B';  // headings, prices
+const WASH = '#FFF0F6';       // very light pink fill
+const LINE = '#F7A8C8';       // soft pink borders
+const PAPER = '#FFFFFF';      // background
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default function CartPage() {
@@ -21,12 +21,12 @@ export default function CartPage() {
   if (items.length === 0) {
     return (
       <div className="max-w-md mx-auto px-5 py-24 text-center" style={{ background: PAPER }}>
-        <ShoppingBag size={28} strokeWidth={1.5} className="mx-auto mb-4" style={{ color: PURPLE, opacity: 0.5 }} />
+        <ShoppingBag size={28} strokeWidth={1.5} className="mx-auto mb-4" style={{ color: DEEP_PINK, opacity: 0.5 }} />
         <p className="text-[15px] mb-1" style={{ color: INK, fontFamily: FONT_SERIF }}>Your cart is empty</p>
         <p className="text-sm mb-7" style={{ color: INK_SOFT }}>Add something beautiful from our collection.</p>
         <Link
           href="/"
-          className="inline-block px-6 py-3 text-sm font-semibold transition-colors bg-[#F7B900] hover:bg-[#D9A000]"
+          className="inline-block px-6 py-3 text-sm font-semibold transition-colors bg-[#FF4F9A] hover:bg-[#F03A88]"
           style={{ color: INK, borderRadius: '4px' }}
         >
           Continue Shopping
@@ -37,7 +37,7 @@ export default function CartPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14" style={{ background: PAPER }}>
-      <h1 className="text-[24px] sm:text-[28px] mb-8" style={{ fontFamily: FONT_SERIF, color: PURPLE }}>
+      <h1 className="text-[24px] sm:text-[28px] mb-8" style={{ fontFamily: FONT_SERIF, color: DEEP_PINK }}>
         Your Cart
       </h1>
 
@@ -72,12 +72,12 @@ export default function CartPage() {
                     {item.pieces} pieces{item.qty > 1 ? ` each · ${item.qty * item.pieces} total` : ''}
                   </p>
                 )}
-                <p className="text-sm mt-1.5" style={{ color: PURPLE }}>
+                <p className="text-sm mt-1.5" style={{ color: DEEP_PINK }}>
                   {formatINR(item.price)}
                   {item.priceSource === 'discount' && (
                     <span
                       className="ml-2 text-[10px] uppercase tracking-wider px-1.5 py-0.5"
-                      style={{ background: WASH, color: PURPLE, borderRadius: '2px' }}
+                      style={{ background: WASH, color: DEEP_PINK, borderRadius: '2px' }}
                     >
                       Offer price
                     </span>
@@ -131,13 +131,13 @@ export default function CartPage() {
       {/* Subtotal card */}
       <div className="flex items-center justify-between pt-6 mt-2">
         <span className="text-sm" style={{ color: INK_SOFT }}>Subtotal</span>
-        <span className="text-lg" style={{ color: PURPLE, fontFamily: FONT_SERIF }}>{formatINR(subtotal)}</span>
+        <span className="text-lg" style={{ color: DEEP_PINK, fontFamily: FONT_SERIF }}>{formatINR(subtotal)}</span>
       </div>
 
       {/* Checkout CTA */}
       <Link
         href="/checkout"
-        className="block w-full text-center mt-6 py-3.5 text-sm font-semibold transition-colors bg-[#F7B900] hover:bg-[#D9A000]"
+        className="block w-full text-center mt-6 py-3.5 text-sm font-semibold transition-colors bg-[#FF4F9A] hover:bg-[#F03A88]"
         style={{ color: INK, borderRadius: '4px' }}
       >
         Proceed to Checkout

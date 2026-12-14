@@ -3,12 +3,12 @@
 import { useEffect, useState } from 'react';
 import { Tag, Truck } from 'lucide-react';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Shaana palette (from the logo): black, pink, white
 // Keep these tokens in sync with Navbar if you tweak the palette.
-const BG = '#6B2682';                       // slightly darker medium purple
-const TEXT = '#FFF5E8';                     // ivory text
-const TEXT_FAINT = 'rgba(255, 245, 232, 0.75)';
-const ACCENT = '#F7B900';                   // gold icons / coupon code underline
+const BG = '#000000';                       // logo black
+const TEXT = '#FFFFFF';                     // white text
+const TEXT_FAINT = 'rgba(255, 255, 255, 0.75)';
+const ACCENT = '#FF5FA2';                   // logo pink: icons / coupon code underline
 
 // A quiet serif, matched to the wordmark used elsewhere on the site,
 // so the marquee reads as part of the same brand rather than generic UI text.

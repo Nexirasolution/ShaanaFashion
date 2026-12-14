@@ -8,6 +8,8 @@ import Product from '@/models/Product';
 import Category from '@/models/Category';
 import { toCardProduct } from '@/lib/cardProduct';
 
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #6B5A62 #FFF0F6 #F7A8C8
+
 const PAGE_SIZE = 24;
 const MAX_PAGE = 100; // stops bots from creating endless cache entries
 
@@ -149,19 +151,19 @@ export default async function CategoryPage({ params, searchParams }) {
       {category.parent && (
         <Link
           href={`/category/${category.parent.slug}`}
-          className="text-sm text-neutral-500 hover:text-neutral-800 inline-flex items-center gap-1 mb-3"
+          className="text-sm text-[#6B5A62] hover:text-[#C2185B] inline-flex items-center gap-1 mb-3"
         >
           ← {category.parent.name}
         </Link>
       )}
 
       <div className="mb-6">
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
+        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#C2185B]">
           {heading}
         </h1>
 
         {category.description && (
-          <p className="text-sm mt-1.5 text-neutral-500">{category.description}</p>
+          <p className="text-sm mt-1.5 text-[#6B5A62]">{category.description}</p>
         )}
       </div>
 
@@ -175,7 +177,7 @@ export default async function CategoryPage({ params, searchParams }) {
               prefetch={false}
               className="flex-shrink-0 w-28 flex flex-col items-center gap-2 group"
             >
-              <div className="w-24 h-24 rounded-full overflow-hidden bg-pink-50 border border-neutral-100">
+              <div className="w-24 h-24 rounded-full overflow-hidden bg-[#FFF0F6] border border-[#F7A8C8]">
                 {sub.image && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -187,7 +189,7 @@ export default async function CategoryPage({ params, searchParams }) {
                   />
                 )}
               </div>
-              <span className="text-xs font-medium text-neutral-700 text-center leading-tight">
+              <span className="text-xs font-medium text-[#0B0508] group-hover:text-[#C2185B] text-center leading-tight">
                 {sub.name}
               </span>
             </Link>
@@ -200,8 +202,8 @@ export default async function CategoryPage({ params, searchParams }) {
       {cards.length === 0 ? (
         <div className="text-center py-20">
           <span className="text-4xl">🛍️</span>
-          <p className="mt-3 text-base font-medium text-neutral-900">No products found in this category yet.</p>
-          <p className="text-sm mt-1 text-neutral-400">Check back soon — new arrivals every week!</p>
+          <p className="mt-3 text-base font-medium text-[#0B0508]">No products found in this category yet.</p>
+          <p className="text-sm mt-1 text-[#6B5A62]">Check back soon — new arrivals every week!</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
@@ -215,21 +217,21 @@ export default async function CategoryPage({ params, searchParams }) {
       {totalPages > 1 && (
         <nav className="mt-12 flex items-center justify-center gap-6 text-sm" aria-label="Pagination">
           {page > 1 ? (
-            <Link href={pageHref(page - 1)} prefetch={false} className="text-neutral-900 hover:underline">
+            <Link href={pageHref(page - 1)} prefetch={false} className="text-[#C2185B] hover:underline">
               ← Previous
             </Link>
           ) : (
-            <span className="text-neutral-300">← Previous</span>
+            <span className="text-[#CFC3C9]">← Previous</span>
           )}
-          <span className="text-neutral-400 text-xs tracking-wide">
+          <span className="text-[#6B5A62] text-xs tracking-wide">
             Page {page} of {totalPages}
           </span>
           {page < totalPages ? (
-            <Link href={pageHref(page + 1)} prefetch={false} className="text-neutral-900 hover:underline">
+            <Link href={pageHref(page + 1)} prefetch={false} className="text-[#C2185B] hover:underline">
               Next →
             </Link>
           ) : (
-            <span className="text-neutral-300">Next →</span>
+            <span className="text-[#CFC3C9]">Next →</span>
           )}
         </nav>
       )}

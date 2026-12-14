@@ -4,16 +4,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Play, Instagram } from 'lucide-react';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const PURPLE = '#4B087A';     // royal purple: title, play icon, links
-const GOLD = '#F7B900';       // premium details
-const INK = '#24052F';        // deep purple for text
-const INK_FAINT = '#6E5A7C';  // muted purple-grey for secondary text
-const HAIRLINE = '#D9B4E8';   // soft lavender borders
-const WASH = '#F6EAF9';       // thumbnail placeholder (light lavender tint)
-const PAPER = '#FFF5E8';      // ivory background
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFF0F6 #F7A8C8
+const PINK = '#FF4F9A';       // small details and underlines
+const DEEP_PINK = '#C2185B';  // title, play icon, links
+const INK = '#0B0508';        // main text
+const INK_FAINT = '#6B5A62';  // secondary text
+const HAIRLINE = '#F7A8C8';   // soft pink borders
+const WASH = '#FFF0F6';       // thumbnail placeholder
+const PAPER = '#FFFFFF';      // section background
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
+
+// Add Shaana's Instagram profile URL here; the follow link stays hidden while empty
+const INSTAGRAM_URL = '';
 
 export default function ReelsSection({ reels }) {
   if (!reels?.length) return null;
@@ -34,27 +37,29 @@ export default function ReelsSection({ reels }) {
           </p>
           <h2
             className="mt-3 text-2xl sm:text-3xl font-normal tracking-tight"
-            style={{ color: PURPLE, fontFamily: FONT_SERIF }}
+            style={{ color: DEEP_PINK, fontFamily: FONT_SERIF }}
           >
             Shop by Reels
           </h2>
 
           <div className="flex items-center justify-center gap-3 mt-5">
             <span style={{ width: '28px', height: '1px', background: HAIRLINE }} />
-            <span className="w-1 h-1 rounded-full" style={{ background: GOLD }} />
+            <span className="w-1 h-1 rounded-full" style={{ background: PINK }} />
             <span style={{ width: '28px', height: '1px', background: HAIRLINE }} />
           </div>
 
-          <a
-            href="https://instagram.com/ssrkcollections"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1.5 mt-5 text-[12px] tracking-[1.5px] uppercase transition-colors hover:opacity-70"
-            style={{ color: INK }}
-          >
-            <Instagram size={14} strokeWidth={1.5} />
-            <span style={{ borderBottom: `1px solid ${GOLD}` }}>Follow us on Instagram</span>
-          </a>
+          {INSTAGRAM_URL && (
+            <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 mt-5 text-[12px] tracking-[1.5px] uppercase transition-colors hover:opacity-70"
+              style={{ color: INK }}
+            >
+              <Instagram size={14} strokeWidth={1.5} />
+              <span style={{ borderBottom: `1px solid ${PINK}` }}>Follow us on Instagram</span>
+            </a>
+          )}
         </div>
 
         {/* Reels row: square-cornered tiles, caption sits below the image */}
@@ -87,7 +92,7 @@ export default function ReelsSection({ reels }) {
                 >
                   <span
                     className="w-10 h-10 rounded-full flex items-center justify-center transition-transform group-hover:scale-110"
-                    style={{ background: 'rgba(255,245,232,0.92)', color: PURPLE }}
+                    style={{ background: 'rgba(255,255,255,0.92)', color: DEEP_PINK }}
                   >
                     <Play size={14} fill="currentColor" strokeWidth={0} className="ml-0.5" />
                   </span>
@@ -108,7 +113,7 @@ export default function ReelsSection({ reels }) {
                   <Link
                     href={`/product/${reel.product.slug}`}
                     className="inline-block mt-1.5 text-[11px] font-bold tracking-[1.5px] uppercase transition-colors hover:opacity-70"
-                    style={{ color: PURPLE, borderBottom: `1px solid ${GOLD}` }}
+                    style={{ color: DEEP_PINK, borderBottom: `1px solid ${PINK}` }}
                   >
                     Shop now
                   </Link>

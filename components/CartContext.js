@@ -7,13 +7,13 @@ import { totalPiecesOf } from '@/lib/comboPieces';
 const CartContext = createContext(null);
 const STORAGE_KEY = 'lfb_cart_v1';
 
-// ── Brand tokens: royal purple / gold / ivory theme ────────
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const PURPLE   = '#4B087A'; // royal purple, primary brand
-const GOLD     = '#F7B900'; // premium details
-const HAIRLINE = '#D9B4E8'; // soft lavender borders
-const PAPER    = '#FFF5E8'; // ivory background
-const INK      = '#24052F'; // deep purple for text
+// ── Brand tokens: black / pink / white theme ────────
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
+const PURPLE   = '#C2185B'; // deep pink, primary brand
+const GOLD     = '#FF5FA2'; // premium details
+const HAIRLINE = '#F8C8DC'; // soft pink borders
+const PAPER    = '#FFF7FA'; // blush white background
+const INK      = '#111111'; // near black for text
 const RUST     = '#B0503A'; // kept as-is: out-of-stock / error needs to read as a warning
 
 const toastBase = {
@@ -26,7 +26,7 @@ const toastBase = {
     background: PAPER,
     borderRadius: '4px',
     padding: '10px 14px',
-    boxShadow: '0 2px 12px rgba(36,5,47,0.12)',
+    boxShadow: '0 2px 12px rgba(0,0,0,0.12)',
     borderLeft: `3px solid ${GOLD}`,
   },
 };
@@ -37,7 +37,7 @@ function brandToast(message, opts = {}) {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 1 }}>
         <span>{message}</span>
         <span style={{ fontSize: 9, color: PURPLE, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase' }}>
-          Luxshia Fashion
+          Shaana Boutique
         </span>
       </div>
     ),

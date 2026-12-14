@@ -3,14 +3,14 @@
 import { X } from 'lucide-react';
 import { formatINR } from '@/lib/utils';
 
-// Design tokens — same teal / gold / cream system as the rest of the site.
-// Palette: #064E4A #C49A45 #FFFDF5 #172A29 #E7DCC5
-const INK = '#172A29';
-const INK_SOFT = '#6B7C7A';
-const TEAL = '#064E4A';
-const WASH = '#F5EFE0';
-const LINE = '#E7DCC5';
-const PAPER = '#FFFDF5';
+// Design tokens — same black / pink / white system as the rest of the site.
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
+const INK = '#111111';
+const INK_SOFT = '#6B5A62';
+const PINK = '#C2185B';
+const WASH = '#FFEAF3';
+const LINE = '#F8C8DC';
+const PAPER = '#FFF7FA';
 
 export default function OrderItemModal({ item, image, categoryName, productSku, onClose }) {
   if (!item) return null;
@@ -20,7 +20,7 @@ export default function OrderItemModal({ item, image, categoryName, productSku, 
   return (
     <div
       className="fixed inset-0 flex items-center justify-center z-50 p-4"
-      style={{ background: 'rgba(23,42,41,0.55)' }}
+      style={{ background: 'rgba(0,0,0,0.55)' }}
       onClick={onClose}
     >
       <div
@@ -29,7 +29,7 @@ export default function OrderItemModal({ item, image, categoryName, productSku, 
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex justify-between items-center mb-3">
-          <h3 className="font-medium pr-4" style={{ color: TEAL }}>{item.name}</h3>
+          <h3 className="font-medium pr-4" style={{ color: PINK }}>{item.name}</h3>
           <button onClick={onClose} className="shrink-0" style={{ color: INK_SOFT }} aria-label="Close">
             <X size={18} />
           </button>

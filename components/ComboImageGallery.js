@@ -4,11 +4,11 @@ import { useRef, useState, useCallback } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const GOLD = '#F7B900';                          // premium details
-const PURPLE = '#4B087A';                        // royal purple, arrow icons
-const IVORY_GLASS = 'rgba(255,245,232,0.9)';     // translucent ivory for arrow buttons
-const IVORY_DOT = 'rgba(255,245,232,0.85)';      // inactive dots
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
+const GOLD = '#FF5FA2';                          // premium details
+const PURPLE = '#C2185B';                        // deep pink, arrow icons
+const IVORY_GLASS = 'rgba(255,247,250,0.9)';     // translucent blush white for arrow buttons
+const IVORY_DOT = 'rgba(255,247,250,0.85)';      // inactive dots
 
 // `peachLight` and `line` are passed in by the parent (ColorPackSelector).
 // The prop name `peachLight` is kept so callers don't need to change.
@@ -94,7 +94,7 @@ export default function ComboImageGallery({ images, alt, peachLight, line, badge
                       style={{
                         width: activeIdx === i ? '16px' : '6px',
                         background: activeIdx === i ? GOLD : IVORY_DOT,
-                        boxShadow: activeIdx === i ? `0 0 0 1px ${PURPLE}66` : '0 0 0 1px rgba(36,5,47,0.2)',
+                        boxShadow: activeIdx === i ? `0 0 0 1px ${PURPLE}66` : '0 0 0 1px rgba(0,0,0,0.2)',
                       }}
                     />
                   ))}

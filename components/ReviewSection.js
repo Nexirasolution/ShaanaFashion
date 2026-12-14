@@ -4,15 +4,15 @@ import Image from 'next/image';
 import { Star, ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { useRef, useState, useEffect } from 'react';
 
-// Design tokens: shared royal purple / gold / ivory theme
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const PURPLE = '#4B087A';     // royal purple: title, names, card top rule
-const GOLD = '#F7B900';       // star ratings, premium details
-const INK = '#24052F';        // deep purple for text
-const INK_FAINT = '#6E5A7C';  // muted purple-grey for secondary text
-const HAIRLINE = '#D9B4E8';   // soft lavender borders
-const WASH = '#F6EAF9';       // placeholder / hover fill (light lavender tint)
-const PAPER = '#FFF5E8';      // ivory background
+// Design tokens: Shaana pink / black / white theme
+// Palette: #FF4F9A #C2185B #0B0508 #FFF0F6 #F7A8C8
+const PINK = '#FF4F9A';       // star ratings, small details
+const DEEP_PINK = '#C2185B';  // title, names, card top rule
+const INK = '#0B0508';        // main text
+const INK_FAINT = '#6B5A62';  // secondary text
+const HAIRLINE = '#F7A8C8';   // soft pink borders
+const WASH = '#FFF0F6';       // placeholder / hover fill
+const PAPER = '#FFFFFF';      // background
 
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
@@ -58,14 +58,14 @@ export default function ReviewSection({ reviews }) {
           </p>
           <h2
             className="mt-3 text-2xl sm:text-3xl font-normal tracking-tight"
-            style={{ color: PURPLE, fontFamily: FONT_SERIF }}
+            style={{ color: DEEP_PINK, fontFamily: FONT_SERIF }}
           >
             What They&rsquo;re Saying
           </h2>
 
           <div className="flex items-center justify-center gap-3 mt-5">
             <span style={{ width: '28px', height: '1px', background: HAIRLINE }} />
-            <span className="w-1 h-1 rounded-full" style={{ background: GOLD }} />
+            <span className="w-1 h-1 rounded-full" style={{ background: PINK }} />
             <span style={{ width: '28px', height: '1px', background: HAIRLINE }} />
           </div>
 
@@ -77,16 +77,16 @@ export default function ReviewSection({ reviews }) {
           <div className="hidden sm:flex items-center gap-2 mt-5">
             <button
               onClick={() => scrollByAmount(-1)}
-              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-[#F6EAF9]"
-              style={{ background: 'transparent', color: PURPLE, border: `1px solid ${HAIRLINE}` }}
+              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-[#FFF0F6]"
+              style={{ color: DEEP_PINK, border: `1px solid ${HAIRLINE}` }}
               aria-label="Previous reviews"
             >
               <ChevronLeft size={16} strokeWidth={1.5} />
             </button>
             <button
               onClick={() => scrollByAmount(1)}
-              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-[#F6EAF9]"
-              style={{ background: 'transparent', color: PURPLE, border: `1px solid ${HAIRLINE}` }}
+              className="w-9 h-9 flex items-center justify-center rounded-full transition-colors hover:bg-[#FFF0F6]"
+              style={{ color: DEEP_PINK, border: `1px solid ${HAIRLINE}` }}
               aria-label="Next reviews"
             >
               <ChevronRight size={16} strokeWidth={1.5} />
@@ -104,7 +104,7 @@ export default function ReviewSection({ reviews }) {
               key={r._id}
               data-review-card
               className="snap-start shrink-0 w-[250px] sm:w-[290px] pt-5"
-              style={{ borderTop: `1px solid ${PURPLE}` }}
+              style={{ borderTop: `1px solid ${DEEP_PINK}` }}
             >
               {/* Rating */}
               <div className="flex items-center gap-1 mb-4">
@@ -115,7 +115,7 @@ export default function ReviewSection({ reviews }) {
                     strokeWidth={1.5}
                     style={
                       s < r.rating
-                        ? { fill: GOLD, color: GOLD }
+                        ? { fill: PINK, color: PINK }
                         : { fill: 'none', color: HAIRLINE }
                     }
                   />
@@ -148,7 +148,7 @@ export default function ReviewSection({ reviews }) {
                   />
                   <span
                     className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
-                    style={{ background: 'rgba(36,5,47,0.4)' }}
+                    style={{ background: 'rgba(11,5,8,0.4)' }}
                   >
                     <ZoomIn size={16} color={PAPER} strokeWidth={1.75} />
                   </span>
@@ -158,7 +158,7 @@ export default function ReviewSection({ reviews }) {
               {/* Footer */}
               <p
                 className="text-[11px] font-bold tracking-[1.5px] uppercase"
-                style={{ color: PURPLE }}
+                style={{ color: DEEP_PINK }}
               >
                 {r.customerName}
               </p>
@@ -179,7 +179,7 @@ export default function ReviewSection({ reviews }) {
       {lightbox && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center px-4"
-          style={{ background: 'rgba(36,5,47,0.85)' }}
+          style={{ background: 'rgba(11,5,8,0.85)' }}
           onClick={() => setLightbox(null)}
         >
           <button
@@ -211,7 +211,7 @@ export default function ReviewSection({ reviews }) {
               <div className="px-4 py-3 text-center" style={{ borderTop: `1px solid ${HAIRLINE}` }}>
                 <p
                   className="text-[11px] font-bold tracking-[1.5px] uppercase"
-                  style={{ color: PURPLE }}
+                  style={{ color: DEEP_PINK }}
                 >
                   {lightbox.customerName}
                 </p>

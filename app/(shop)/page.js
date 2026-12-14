@@ -28,16 +28,16 @@ import { ArrowRight, Tag } from 'lucide-react';
 // reviews) call revalidatePath('/') in those API routes as well.
 export const revalidate = 600;
 
-// Design tokens: shared purple / gold / ivory theme
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
+// Design tokens: Shaana black / pink / white theme
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
 // Keep in sync with Navbar and CouponMarquee.
-const PURPLE = '#4B087A';                        // primary brand / headings / prices
-const INK = '#24052F';                           // primary text
-const INK_FAINT = '#7A6685';                     // secondary text
-const GOLD = '#F7B900';                          // buttons, badges, premium details
-const LAVENDER = '#D9B4E8';                      // hairlines, soft fills, placeholders
-const LAVENDER_SOFT = 'rgba(217, 180, 232, 0.35)'; // image placeholder background
-const PAPER = '#FFF5E8';                         // page background (ivory)
+const PURPLE = '#C2185B';                        // primary brand / headings / prices
+const INK = '#111111';                           // primary text
+const INK_FAINT = '#6B5A62';                     // secondary text
+const GOLD = '#FF5FA2';                          // buttons, badges, premium details
+const LAVENDER = '#F8C8DC';                      // hairlines, soft fills, placeholders
+const LAVENDER_SOFT = 'rgba(248, 200, 220, 0.35)'; // image placeholder background
+const PAPER = '#FFF7FA';                         // page background (blush white)
 const HAIRLINE = LAVENDER;
 
 // Minimalist type: a clean, quiet sans. Headings are bold + tracked out;
@@ -239,7 +239,7 @@ export default async function HomePage() {
 
         <Link
           href="/products"
-          className="inline-block mt-10 px-8 py-3 text-[12px] font-bold tracking-[2px] uppercase transition-colors bg-[#F7B900] hover:bg-[#4B087A] text-[#24052F] hover:text-[#FFF5E8]"
+          className="inline-block mt-10 px-8 py-3 text-[12px] font-bold tracking-[2px] uppercase transition-colors bg-[#FF5FA2] hover:bg-[#000000] text-[#111111] hover:text-[#FFFFFF]"
           style={{ fontFamily: FONT_SANS }}
         >
           Shop the collection
@@ -273,7 +273,7 @@ export default async function HomePage() {
 
             <Link
               href="/discounts"
-              className="inline-block mt-10 px-8 py-3 text-[12px] font-bold tracking-[2px] uppercase transition-colors bg-[#F7B900] hover:bg-[#4B087A] text-[#24052F] hover:text-[#FFF5E8]"
+              className="inline-block mt-10 px-8 py-3 text-[12px] font-bold tracking-[2px] uppercase transition-colors bg-[#FF5FA2] hover:bg-[#000000] text-[#111111] hover:text-[#FFFFFF]"
               style={{ fontFamily: FONT_SANS }}
             >
               View all offers

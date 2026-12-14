@@ -8,21 +8,21 @@ const display = Fraunces({ subsets: ['latin'], weight: ['400'], variable: '--fon
 const body = Inter({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-body' });
 
 // Business details
-const STORE_NAME = 'Luxshia Fashion Boutique';
+const STORE_NAME = 'Shaana Boutique';
 const BRAND_NAME = ''; // tagline, leave empty to hide
-const PHONES = ['8807303036'];
-const EMAIL = 'ponselvidharmendran96@gmail.com';
-const DEFAULT_WHATSAPP = '918807303036';
-const INSTAGRAM = 'https://www.instagram.com/luxshia____';
+const PHONES = ['8438251806'];
+const EMAIL = 'shanaboutique251806@gmail.com';
+const DEFAULT_WHATSAPP = '918438251806';
+const INSTAGRAM = '';
 
-// Palette: #6B2682 #F7B900 #FFF5E8 #24052F #D9B4E8
-// Medium purple footer with ivory text and gold accents.
+// Palette: #000000 #FF5FA2 #FFFFFF #111111 #F8C8DC
+// Black footer with white text and pink accents.
 // Keep BG in sync with CouponMarquee and Navbar. Keep the rest in sync with FooterLinks.
-const BG = '#6B2682';
-const ACCENT = '#F7B900';
-const TEXT = '#FFF5E8';
-const TEXT_SOFT = 'rgba(255,245,232,0.75)';
-const LINE = 'rgba(255,245,232,0.2)';
+const BG = '#000000';
+const ACCENT = '#FF5FA2';
+const TEXT = '#FFFFFF';
+const TEXT_SOFT = 'rgba(255,255,255,0.75)';
+const LINE = 'rgba(255,255,255,0.2)';
 
 async function getCategories() {
   await dbConnect();
@@ -59,9 +59,9 @@ export default async function Footer() {
           <p className="flex items-start gap-1.5 mt-4 text-xs leading-relaxed" style={{ color: TEXT_SOFT }}>
             <MapPin size={13} className="shrink-0 mt-0.5" style={{ color: ACCENT }} />
             <span>
-              No.86 Raja Street,<br />
-              Walajabad, Kanchipuram District<br />
-              PIN 631605
+              Beach Road,<br />
+              Cuddalore<br />
+              PIN 607001
             </span>
           </p>
 

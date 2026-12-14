@@ -5,19 +5,19 @@ import Settings from '@/models/Settings';
 import { formatINR } from '@/lib/utils';
 import PrintButton from '@/components/PrintButton';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
-const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
-const PEACH = '#F7B900';        // accent (gold)
-const PEACH_LIGHT = '#F3E6F8';  // accent background (light lavender)
-const LINE = '#D9B4E8';         // borders (lavender)
-const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#4B087A';       // royal purple (labels, COD highlight)
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+const INK = '#0B0508';        // primary text
+const INK_SOFT = '#6B5A62';   // secondary text
+const WASH = '#FFF0F6';       // accent background
+const LINE = '#F7A8C8';       // borders
+const PAPER = '#FFFFFF';      // page background
+const DEEP_PINK = '#C2185B';  // labels, COD highlight
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default async function CourierBillPage({ params }) {
+  const { orderId } = await params;
   await dbConnect();
-  const order = await Order.findById(params.orderId).lean();
+  const order = await Order.findById(orderId).lean();
   const settings = await Settings.findOne({ key: 'global' }).lean();
 
   if (!order) {
@@ -42,25 +42,26 @@ export default async function CourierBillPage({ params }) {
         </h1>
         <span
           className="text-[11px] font-mono px-2.5 py-1"
-          style={{ background: PEACH_LIGHT, color: PURPLE, borderRadius: '2px' }}
+          style={{ background: WASH, color: DEEP_PINK, borderRadius: '2px' }}
         >
           {order.orderNumber}
         </span>
       </div>
 
-      <p className="text-[11px] font-medium uppercase tracking-[0.18em] mb-1.5" style={{ color: PURPLE }}>
+      <p className="text-[11px] font-medium uppercase tracking-[0.18em] mb-1.5" style={{ color: DEEP_PINK }}>
         From
       </p>
-      <p className="text-sm" style={{ color: INK }}>{settings?.storeName || 'Shea Fashions'}</p>
-      <p className="text-sm" style={{ color: INK_SOFT }}>{settings?.address || 'Tamil Nadu'}</p>
+      <p className="text-sm" style={{ color: INK }}>{settings?.storeName || 'Shaana Designer Boutique'}</p>
+      <p className="text-sm" style={{ color: INK_SOFT }}>{settings?.address || 'Beach Road, Cuddalore - 607001'}</p>
+      <p className="text-sm" style={{ color: INK_SOFT }}>{settings?.phone || '8438251806'}</p>
 
-      <p className="text-[11px] font-medium uppercase tracking-[0.18em] mt-5 mb-1.5" style={{ color: PURPLE }}>
+      <p className="text-[11px] font-medium uppercase tracking-[0.18em] mt-5 mb-1.5" style={{ color: DEEP_PINK }}>
         To
       </p>
       <p className="text-sm" style={{ color: INK }}>{order.customer?.name}</p>
       <p className="text-sm" style={{ color: INK_SOFT }}>{order.customer?.phone}</p>
       <p className="text-sm" style={{ color: INK_SOFT }}>
-        {order.shippingAddress?.line1}, {order.shippingAddress?.line2}
+        {[order.shippingAddress?.line1, order.shippingAddress?.line2].filter(Boolean).join(', ')}
       </p>
       <p className="text-sm" style={{ color: INK_SOFT }}>
         {order.shippingAddress?.city}, {order.shippingAddress?.state} - {order.shippingAddress?.pincode}
@@ -80,7 +81,7 @@ export default async function CourierBillPage({ params }) {
           <span style={{ color: INK_SOFT }}>Payment</span>
           <span
             className={order.paymentMethod === 'cod' ? 'font-semibold' : ''}
-            style={{ color: order.paymentMethod === 'cod' ? PURPLE : INK }}
+            style={{ color: order.paymentMethod === 'cod' ? DEEP_PINK : INK }}
           >
             {order.paymentMethod === 'cod' ? `COD - ${formatINR(order.total)}` : 'Prepaid'}
           </span>

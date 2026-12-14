@@ -5,9 +5,9 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const INK = '#24052F';
-const PAPER = '#FFF5E8';
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF
+const INK = '#0B0508';   // arrows and counter
+const PAPER = '#FFFFFF'; // chart background and close icon
 
 export default function SizeChartModal({ images, onClose }) {
   const [index, setIndex] = useState(0);
@@ -18,13 +18,13 @@ export default function SizeChartModal({ images, onClose }) {
     <div
       onClick={onClose}
       className="fixed inset-0 flex items-center justify-center p-6"
-      style={{ background: 'rgba(36,5,47,0.88)', zIndex: 10000 }}
+      style={{ background: 'rgba(11,5,8,0.88)', zIndex: 10000 }}
     >
       <div className="relative w-full max-w-md" onClick={(e) => e.stopPropagation()}>
         <button
           onClick={onClose}
           className="absolute -top-11 right-0 sm:-top-2 sm:-right-11 w-9 h-9 flex items-center justify-center rounded-full"
-          style={{ background: 'rgba(255,245,232,0.15)', color: PAPER }}
+          style={{ background: 'rgba(255,79,154,0.25)', color: PAPER }}
           aria-label="Close size chart"
         >
           <X size={20} />

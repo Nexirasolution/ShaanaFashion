@@ -8,12 +8,13 @@ import { formatINR } from '@/lib/utils';
 import { getVariantTotalStock } from '@/lib/stock';
 import { useWishlist } from '@/components/WhishlistContext'; // adjust path as needed
 
-const PURPLE = '#4B087A';
-const GOLD = '#F7B900';
-const INK = '#24052F';
-const INK_FAINT = '#6E5A7C';
-const WASH = '#F6EAF9';
-const PAPER = '#FFF5E8';
+// Shaana Designer Boutique palette
+const PINK = '#FF4F9A';      // badges and heart fill
+const DEEP_PINK = '#C2185B'; // prices and accents on white
+const INK = '#0B0508';       // main text
+const INK_FAINT = '#6B5A62'; // secondary text
+const WASH = '#FFF0F6';      // image background
+const PAPER = '#FFFFFF';     // card background
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 
 const pillBase = { padding: '6px 14px', borderRadius: '999px' };
@@ -59,13 +60,13 @@ function ProductCard({ product, priority = false }) {
         aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
         aria-pressed={wishlisted}
         className="absolute top-4 right-4 z-10 flex items-center justify-center w-8 h-8 rounded-full transition-transform active:scale-90"
-        style={{ background: 'rgba(255,245,232,0.92)' }}
+        style={{ background: 'rgba(255,255,255,0.92)' }}
       >
         <Heart
           className="w-4 h-4"
           strokeWidth={2}
-          style={{ color: wishlisted ? PURPLE : INK }}
-          fill={wishlisted ? GOLD : 'none'}
+          style={{ color: wishlisted ? DEEP_PINK : INK }}
+          fill={wishlisted ? PINK : 'none'}
         />
       </button>
 
@@ -87,11 +88,11 @@ function ProductCard({ product, priority = false }) {
                 Out of stock
               </span>
             ) : lowStock ? (
-              <span className="text-xs font-semibold uppercase tracking-wider" style={{ ...pillBase, color: PAPER, background: PURPLE }}>
+              <span className="text-xs font-semibold uppercase tracking-wider" style={{ ...pillBase, color: PAPER, background: INK }}>
                 {totalStock} left
               </span>
             ) : discountPct > 0 ? (
-              <span className="text-xs font-semibold uppercase tracking-wider" style={{ ...pillBase, color: INK, background: GOLD }}>
+              <span className="text-xs font-semibold uppercase tracking-wider" style={{ ...pillBase, color: INK, background: PINK }}>
                 {isDiscount ? 'Offer' : 'Sale'}
               </span>
             ) : null}
@@ -111,7 +112,7 @@ function ProductCard({ product, priority = false }) {
           </h3>
 
           <div className="mt-1 flex items-baseline gap-x-3 gap-y-1 flex-wrap">
-            <span className="font-bold text-lg sm:text-xl" style={{ color: PURPLE }}>
+            <span className="font-bold text-lg sm:text-xl" style={{ color: DEEP_PINK }}>
               {formatINR(price)}
             </span>
 
@@ -122,7 +123,7 @@ function ProductCard({ product, priority = false }) {
                 </span>
                 <span
                   className="text-xs font-semibold uppercase tracking-wide px-2 py-0.5 rounded"
-                  style={{ color: INK, background: GOLD }}
+                  style={{ color: INK, background: PINK }}
                 >
                   {discountPct}% off
                 </span>

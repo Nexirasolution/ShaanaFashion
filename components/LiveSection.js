@@ -3,13 +3,13 @@
 import { useState } from 'react';
 import { getYouTubeId } from '@/lib/youtube';
 
-// Palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8
-const PURPLE = '#4B087A';     // royal purple: heading, active tab, status text
-const INK = '#24052F';        // deep purple for text
-const INK_FAINT = '#6E5A7C';  // muted purple-grey for secondary text
-const GOLD = '#F7B900';       // premium details
-const LINE = '#D9B4E8';       // soft lavender borders
-const PAPER = '#FFF5E8';      // ivory background
+// Palette: #C2185B #FF5FA2 #FFF7FA #111111 #F8C8DC
+const PURPLE = '#C2185B';     // deep pink: heading, active tab, status text
+const INK = '#111111';        // near black for text
+const INK_FAINT = '#6B5A62';  // muted rose-grey for secondary text
+const GOLD = '#FF5FA2';       // premium details
+const LINE = '#F8C8DC';       // soft pink borders
+const PAPER = '#FFF7FA';      // blush white background
 const FONT_SANS = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 
 const TABS = [
@@ -61,7 +61,7 @@ export default function LiveSection({ streams }) {
                 background: isActive ? PURPLE : PAPER,
                 color: isActive ? PAPER : INK,
                 border: `1px solid ${isActive ? PURPLE : LINE}`,
-                // gold underline marks the selected day
+                // pink underline marks the selected day
                 boxShadow: isActive ? `inset 0 -3px 0 ${GOLD}` : 'none',
               }}
             >

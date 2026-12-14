@@ -33,7 +33,7 @@ async function main() {
   const Settings = mongoose.models.Settings || mongoose.model('Settings', SettingsSchema);
 
   // 1. Admin account
-  const email = (process.env.ADMIN_EMAIL || 'ponselvidharmendran96@gmail.com').toLowerCase();
+  const email = (process.env.ADMIN_EMAIL || 'shanaboutique251806@gmail.com').toLowerCase();
   const existingAdmin = await Admin.findOne({ email });
   if (!existingAdmin) {
     const passwordHash = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'ChangeMe123!', 10);
@@ -70,17 +70,17 @@ async function main() {
     {
       $set: {
         key: 'global',
-        storeName: 'Luxshia Fashion Boutique',
+        storeName: 'Shaana Boutique',
         tagline: '',
-        whatsapp: '918807303036',
-        phone: '8807303036',
-        email: 'ponselvidharmendran96@gmail.com',
-        instagram: 'https://www.instagram.com/luxshia____',
-        address: 'No.86 Raja Street, Walajabad, Kanchipuram District - 631605',
+        whatsapp: '918438251806',
+        phone: '8438251806',
+        email: 'shanaboutique251806@gmail.com',
+        instagram: '',
+        address: 'Beach Road, Cuddalore - 607001',
         shippingFee: 49,
         freeShippingAbove: 999,
-        seoTitle: 'Luxshia Fashion Boutique | Walajabad, Kanchipuram',
-        seoDescription: 'Shop trendy fashion from Luxshia Fashion Boutique, No.86 Raja Street, Walajabad, Kanchipuram district.'
+        seoTitle: 'Shaana Boutique | Cuddalore',
+        seoDescription: 'Shop trendy fashion from Shaana Boutique, Beach Road, Cuddalore.'
       },
       // Remove old fields so they don't linger in the database
       $unset: { phone2: '', businessUnitOf: '', sheaFashionsPhone: '' }
