@@ -450,15 +450,15 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
               </nav>
             </div>
 
-            {/* Center: logo */}
-            <Link href="/" className="flex items-center justify-self-center py-3">
-              <div className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full overflow-hidden">
+            {/* Center: logo (small). To resize, change w-14 h-14 (mobile) and sm:w-20 sm:h-20 (desktop) */}
+            <Link href="/" className="flex items-center justify-self-center py-2">
+              <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden">
                 {/* `sizes` stops Next from generating huge srcset variants for a small logo */}
                 <Image
                   src="/logo.jpeg"
                   alt={STORE_NAME}
                   fill
-                  sizes="(min-width: 640px) 144px, 112px"
+                  sizes="(min-width: 640px) 80px, 56px"
                   className="object-cover"
                   priority
                 />
@@ -541,15 +541,15 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
         >
           {/* Overlay header: logo + close button, mirrors the main header height */}
           <div
-            className="flex items-center justify-between px-6 py-4"
+            className="flex items-center justify-between px-6 py-3"
             style={{ borderBottom: `1px solid ${HAIRLINE}` }}
           >
-            <div className="relative w-16 h-16 rounded-full overflow-hidden">
+            <div className="relative w-12 h-12 rounded-full overflow-hidden">
               <Image
                 src="/logo.jpeg"
                 alt={STORE_NAME}
                 fill
-                sizes="64px"
+                sizes="48px"
                 className="object-cover"
               />
             </div>
