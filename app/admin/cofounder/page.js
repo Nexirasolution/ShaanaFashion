@@ -7,14 +7,14 @@ import Link from 'next/link';
 import { Mic, Send, Square, Volume2, VolumeX, Headphones, Sparkles, ClipboardCheck } from 'lucide-react';
 import ProposalCard from './ProposalCard';
 
-// Same tokens as AdminShell
-const INK = '#24052F';       // deep plum text
-const INK_SOFT = '#7A6685';  // muted plum-gray secondary text
-const PURPLE = '#4B087A';    // royal purple (primary)
-const GOLD = '#F7B900';      // buttons and premium details
-const WASH = '#F3E6F8';      // very light lavender fill
-const LINE = '#D9B4E8';      // lavender borders
-const PAPER = '#FFF5E8';     // ivory
+// Same tokens as AdminShell (Shaana Designer Boutique palette)
+const INK = '#0B0508';        // main text
+const INK_SOFT = '#6B5A62';   // muted secondary text
+const DEEP_PINK = '#C2185B';  // primary
+const PINK = '#FF4F9A';       // buttons and accents
+const WASH = '#FFF0F6';       // very light pink fill
+const LINE = '#F7A8C8';       // soft pink borders
+const PAPER = '#FFFFFF';      // white
 
 const LANGS = [
   { code: 'en-IN', label: 'English' },
@@ -37,7 +37,7 @@ const md = {
   p: ({ node, ...p }) => <p className="mb-2 last:mb-0" {...p} />,
   ul: ({ node, ...p }) => <ul className="list-disc pl-5 mb-2 space-y-0.5" {...p} />,
   ol: ({ node, ...p }) => <ol className="list-decimal pl-5 mb-2 space-y-0.5" {...p} />,
-  strong: ({ node, ...p }) => <strong style={{ color: PURPLE }} {...p} />,
+  strong: ({ node, ...p }) => <strong style={{ color: DEEP_PINK }} {...p} />,
   table: ({ node, ...p }) => (
     <div className="overflow-x-auto my-2">
       <table className="text-xs border-collapse" {...p} />
@@ -84,8 +84,8 @@ function Chip({ active, onClick, icon: Icon, label }) {
       className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
       style={{
         borderRadius: 4,
-        border: `1px solid ${active ? PURPLE : LINE}`,
-        background: active ? PURPLE : PAPER,
+        border: `1px solid ${active ? DEEP_PINK : LINE}`,
+        background: active ? DEEP_PINK : PAPER,
         color: active ? PAPER : INK_SOFT,
       }}
     >
@@ -367,8 +367,8 @@ export default function CofounderPage() {
         style={{ borderBottom: `1px solid ${LINE}` }}
       >
         <div className="flex items-center gap-2">
-          <Sparkles size={18} style={{ color: GOLD }} />
-          <h1 className="text-lg font-medium" style={{ color: PURPLE }}>
+          <Sparkles size={18} style={{ color: PINK }} />
+          <h1 className="text-lg font-medium" style={{ color: DEEP_PINK }}>
             AI Cofounder
           </h1>
         </div>
@@ -376,7 +376,7 @@ export default function CofounderPage() {
           <Link
             href="/admin/cofounder/approvals"
             className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
-            style={{ borderRadius: 4, background: GOLD, color: INK }}
+            style={{ borderRadius: 4, background: PINK, color: INK }}
           >
             <ClipboardCheck size={14} /> Approvals
           </Link>
@@ -436,7 +436,7 @@ export default function CofounderPage() {
                 className="max-w-[88%] px-3.5 py-2.5 text-sm"
                 style={{
                   borderRadius: 6,
-                  background: mine ? PURPLE : '#fff',
+                  background: mine ? DEEP_PINK : '#fff',
                   color: mine ? PAPER : INK,
                   border: mine ? 'none' : `1px solid ${LINE}`,
                 }}
@@ -519,9 +519,9 @@ export default function CofounderPage() {
               className={`p-2.5 ${listening ? 'animate-pulse' : ''}`}
               style={{
                 borderRadius: 4,
-                border: `1px solid ${listening ? GOLD : LINE}`,
-                background: listening ? GOLD : PAPER,
-                color: listening ? INK : PURPLE,
+                border: `1px solid ${listening ? PINK : LINE}`,
+                background: listening ? PINK : PAPER,
+                color: listening ? INK : DEEP_PINK,
                 opacity: loading ? 0.5 : 1,
               }}
             >
@@ -537,7 +537,7 @@ export default function CofounderPage() {
             className="p-2.5"
             style={{
               borderRadius: 4,
-              background: GOLD,
+              background: PINK,
               color: INK,
               opacity: loading || !input.trim() ? 0.5 : 1,
             }}

@@ -5,10 +5,10 @@ import Link from 'next/link';
 import { ArrowLeft, RefreshCw } from 'lucide-react';
 import ProposalCard from '../ProposalCard';
 
-// Same tokens as AdminShell
-const INK_SOFT = '#7A6685'; // muted plum-gray for secondary text
-const PURPLE = '#4B087A';   // royal purple (primary)
-const LINE = '#D9B4E8';     // lavender borders
+// Same tokens as AdminShell (Shaana Designer Boutique palette)
+const INK_SOFT = '#6B5A62';   // muted secondary text
+const DEEP_PINK = '#C2185B';  // primary
+const LINE = '#F7A8C8';       // soft pink borders
 
 export default function ApprovalsPage() {
   const [data, setData] = useState({ pending: [], recent: [] });
@@ -41,7 +41,7 @@ export default function ApprovalsPage() {
           <Link href="/admin/cofounder" aria-label="Back to AI Cofounder" style={{ color: INK_SOFT }}>
             <ArrowLeft size={18} />
           </Link>
-          <h1 className="text-lg font-medium" style={{ color: PURPLE }}>
+          <h1 className="text-lg font-medium" style={{ color: DEEP_PINK }}>
             AI proposals
           </h1>
         </div>
@@ -62,7 +62,7 @@ export default function ApprovalsPage() {
         </p>
       )}
 
-      <h2 className="mt-5 text-sm font-medium" style={{ color: PURPLE }}>
+      <h2 className="mt-5 text-sm font-medium" style={{ color: DEEP_PINK }}>
         Waiting for your approval ({data.pending.length})
       </h2>
       {!loading && data.pending.length === 0 && (
@@ -76,7 +76,7 @@ export default function ApprovalsPage() {
         ))}
       </div>
 
-      <h2 className="mt-8 text-sm font-medium" style={{ color: PURPLE }}>
+      <h2 className="mt-8 text-sm font-medium" style={{ color: DEEP_PINK }}>
         History
       </h2>
       {!loading && data.recent.length === 0 && (

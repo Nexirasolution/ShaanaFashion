@@ -5,27 +5,27 @@ import Image from 'next/image';
 import { Package, Phone, Truck } from 'lucide-react';
 import { formatINR } from '@/lib/utils';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
-const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
-const PEACH = '#F7B900';        // accent (gold) - icons, buttons
-const PEACH_LIGHT = '#F3E6F8';  // accent background (light lavender)
-const PEACH_WASH = '#F9F0FC';   // lighter lavender tint (image placeholders)
-const GOLD_WASH = '#FFF0C2';    // pale gold tint (status chips)
-const NEUTRAL_WASH = '#F1E8F5'; // neutral status chip background
-const LINE = '#D9B4E8';         // borders (lavender)
-const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#4B087A';       // royal purple (prices, success, links)
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+const INK = '#0B0508';          // primary text
+const INK_SOFT = '#6B5A62';     // secondary text
+const PINK = '#FF4F9A';         // accent: icons, buttons
+const PINK_LIGHT = '#FFE3EE';   // accent background
+const PINK_WASH = '#FFF0F6';    // image placeholders
+const CHIP_WASH = '#FFD9E8';    // pale pink tint (status chips)
+const NEUTRAL_WASH = '#F5EEF1'; // neutral status chip background
+const LINE = '#F7A8C8';         // borders
+const PAPER = '#FFFFFF';        // page background
+const DEEP_PINK = '#C2185B';    // prices, success, links
 const RUST = '#B0503A';         // errors / cancelled (kept for clear warning color)
-const GOLD_DARK = '#8A6500';    // darker gold for readable accent text on light tints
+const CHIP_DARK = '#9C1250';    // darker pink for readable text on light tints
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 const STATUS_STYLES = {
   placed:    { color: INK_SOFT,  background: NEUTRAL_WASH },
-  confirmed: { color: GOLD_DARK, background: GOLD_WASH },
-  packed:    { color: GOLD_DARK, background: GOLD_WASH },
-  shipped:   { color: INK,       background: PEACH_LIGHT },
-  delivered: { color: PURPLE,    background: '#EBD9F5' },
+  confirmed: { color: CHIP_DARK, background: CHIP_WASH },
+  packed:    { color: CHIP_DARK, background: CHIP_WASH },
+  shipped:   { color: INK,       background: PINK_LIGHT },
+  delivered: { color: DEEP_PINK, background: '#FCD0E2' },
   cancelled: { color: RUST,      background: '#FBEAE6' },
   returned:  { color: INK_SOFT,  background: NEUTRAL_WASH },
 };
@@ -92,7 +92,7 @@ export default function OrdersPage() {
           type="submit"
           disabled={loading}
           className="text-sm font-semibold px-5 py-2.5 shrink-0 transition-opacity active:opacity-80 disabled:opacity-50"
-          style={{ background: PEACH, color: INK, borderRadius: '3px' }}
+          style={{ background: PINK, color: INK, borderRadius: '3px' }}
         >
           {loading ? 'Searching…' : 'Find Orders'}
         </button>
@@ -102,7 +102,7 @@ export default function OrdersPage() {
 
       {orders !== null && orders.length === 0 && !error && (
         <div className="text-center py-16">
-          <Package size={26} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: PEACH, opacity: 0.6 }} />
+          <Package size={26} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: PINK, opacity: 0.6 }} />
           <p className="text-sm" style={{ color: INK_SOFT }}>No orders found for this number</p>
         </div>
       )}
@@ -130,7 +130,7 @@ export default function OrdersPage() {
 
                   return (
                     <div key={i} className="flex items-center gap-2.5">
-                      <div className="w-11 h-11 overflow-hidden shrink-0 relative" style={{ background: PEACH_WASH, borderRadius: '3px' }}>
+                      <div className="w-11 h-11 overflow-hidden shrink-0 relative" style={{ background: PINK_WASH, borderRadius: '3px' }}>
                         {it.image && <Image src={it.image} alt={it.name} fill className="object-cover" />}
                       </div>
                       <div className="flex-1 min-w-0">
@@ -148,12 +148,12 @@ export default function OrdersPage() {
                 <span style={{ color: INK_SOFT }}>
                   {o.items.length} item{o.items.length > 1 ? 's' : ''}
                 </span>
-                <span className="font-semibold" style={{ color: PURPLE }}>{formatINR(o.total)}</span>
+                <span className="font-semibold" style={{ color: DEEP_PINK }}>{formatINR(o.total)}</span>
               </div>
 
               {o.courier?.trackingId && (
                 <div className="flex items-center gap-1.5 text-[11px] mt-2" style={{ color: INK_SOFT }}>
-                  <Truck size={11} strokeWidth={1.5} style={{ color: PEACH }} />
+                  <Truck size={11} strokeWidth={1.5} style={{ color: PINK }} />
                   {o.courier.partner} · {o.courier.trackingId}
                 </div>
               )}

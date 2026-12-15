@@ -4,13 +4,13 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import toast from 'react-hot-toast';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
-const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
-const LINE = '#D9B4E8';         // borders (lavender)
-const PAPER = '#FFF5E8';        // page background (ivory)
-const PURPLE = '#4B087A';       // royal purple (brand name, focus border)
-const GOLD = '#F7B900';         // button
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #F7A8C8
+const INK = '#0B0508';          // primary text
+const INK_SOFT = '#6B5A62';     // secondary text
+const LINE = '#F7A8C8';         // borders
+const PAPER = '#FFFFFF';        // page background
+const DEEP_PINK = '#C2185B';    // brand name, focus border
+const PINK = '#FF4F9A';         // button
 
 export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
@@ -40,8 +40,8 @@ export default function AdminLoginPage() {
     <div className="min-h-screen flex items-center justify-center px-4" style={{ background: PAPER }}>
       <form onSubmit={submit} className="w-full max-w-[340px]">
         <div className="text-center mb-8">
-          <h1 className="text-xl font-medium" style={{ color: PURPLE }}>
-            Luxshia Fashion Boutique
+          <h1 className="text-xl font-medium" style={{ color: DEEP_PINK }}>
+            Shaana Designer Boutique
           </h1>
           <p className="text-xs mt-1.5" style={{ color: INK_SOFT }}>Admin sign in</p>
         </div>
@@ -55,7 +55,7 @@ export default function AdminLoginPage() {
             onChange={(e) => setEmail(e.target.value)}
             className="w-full px-3 py-2.5 text-sm bg-transparent outline-none transition-colors"
             style={{ border: `1px solid ${LINE}`, borderRadius: '4px', color: INK }}
-            onFocus={(e) => (e.target.style.borderColor = PURPLE)}
+            onFocus={(e) => (e.target.style.borderColor = DEEP_PINK)}
             onBlur={(e) => (e.target.style.borderColor = LINE)}
           />
           <input
@@ -66,7 +66,7 @@ export default function AdminLoginPage() {
             onChange={(e) => setPassword(e.target.value)}
             className="w-full px-3 py-2.5 text-sm bg-transparent outline-none transition-colors"
             style={{ border: `1px solid ${LINE}`, borderRadius: '4px', color: INK }}
-            onFocus={(e) => (e.target.style.borderColor = PURPLE)}
+            onFocus={(e) => (e.target.style.borderColor = DEEP_PINK)}
             onBlur={(e) => (e.target.style.borderColor = LINE)}
           />
         </div>
@@ -74,7 +74,7 @@ export default function AdminLoginPage() {
         <button
           disabled={loading}
           className="w-full mt-5 py-2.5 text-sm font-medium transition-opacity active:opacity-80 disabled:opacity-50 disabled:cursor-not-allowed"
-          style={{ background: GOLD, color: INK, borderRadius: '4px' }}
+          style={{ background: PINK, color: INK, borderRadius: '4px' }}
         >
           {loading ? 'Signing in…' : 'Sign In'}
         </button>

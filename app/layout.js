@@ -22,11 +22,12 @@ const body = Poppins({
   display: 'swap',
 });
 
-const SITE_NAME = 'Luxshia Fashion Boutique';
-const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.purplequeen.in').replace(/\/+$/, '');
-const DEFAULT_TITLE = 'Purple Queen | Women Kurtis, Nighties & Innerwear Online';
+const SITE_NAME = 'Shaana Designer Boutique';
+// TODO: replace with Shaana's real domain, or set NEXT_PUBLIC_SITE_URL in your hosting settings
+const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.your-shaana-domain.com').replace(/\/+$/, '');
+const DEFAULT_TITLE = 'Shaana Designer Boutique | Designer Wear for Women';
 const DEFAULT_DESCRIPTION =
-  'Shop women’s kurtis, nighties, innerwear and trending ethnic wear online at Purple Queen. Quality fabrics, latest designs, easy returns and fast delivery across India.';
+  'Shop designer wear for women online at Shaana Designer Boutique, Beach Road, Cuddalore. Elegant designs, quality fabrics and delivery across India.';
 
 // Cached for 1 hour. Call revalidateTag('settings') after saving settings in admin.
 const getSeoSettings = unstable_cache(
@@ -64,13 +65,12 @@ export async function generateMetadata() {
     publisher: SITE_NAME,
     category: 'shopping',
     keywords: [
-      'women kurtis online',
-      'kurtis for women',
-      'nighties online',
-      'night dress for women',
-      'innerwear online',
+      'Shaana Designer Boutique',
+      'designer boutique Cuddalore',
+      'boutique in Cuddalore',
+      'designer wear for women',
+      'women fashion online',
       'ethnic wear for women',
-      'Purple Queen',
       'women fashion India',
     ],
     // NOTE: do NOT set `alternates.canonical` here. A layout-level canonical
@@ -105,7 +105,7 @@ export async function generateMetadata() {
     // Add after verifying in Google Search Console / Bing Webmaster
     // verification: { google: 'YOUR_GOOGLE_CODE', other: { 'msvalidate.01': 'YOUR_BING_CODE' } },
     icons: {
-      icon: '/favicon.ico',
+      icon: '/favicon.jpeg',
       // apple: '/apple-touch-icon.png',
     },
   };
@@ -127,6 +127,16 @@ const jsonLd = {
       name: SITE_NAME,
       url: SITE_URL,
       logo: `${SITE_URL}/logo.png`, // make sure this file exists in /public
+      email: 'shanaboutique251806@gmail.com',
+      telephone: '+918438251806',
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: 'Beach Road',
+        addressLocality: 'Cuddalore',
+        postalCode: '607001',
+        addressRegion: 'Tamil Nadu',
+        addressCountry: 'IN',
+      },
       // sameAs: ['https://www.instagram.com/...', 'https://www.facebook.com/...'],
     },
     {
@@ -174,17 +184,17 @@ export default function RootLayout({ children }) {
             style: {
               fontFamily: 'var(--font-body)',
               background: '#fff',
-              color: '#241B21',
-              border: '1px solid #EEE3DA',
+              color: '#0B0508',
+              border: '1px solid #F7A8C8',
               borderRadius: '6px',
               fontSize: '13px',
               fontWeight: '500',
             },
             success: {
-              iconTheme: { primary: '#D9946A', secondary: '#fff' },
+              iconTheme: { primary: '#C2185B', secondary: '#fff' },
             },
             error: {
-              iconTheme: { primary: '#C17F55', secondary: '#fff' },
+              iconTheme: { primary: '#B0503A', secondary: '#fff' },
             },
           }}
         />

@@ -6,12 +6,12 @@ import { Heart } from 'lucide-react';
 import { useWishlist } from '@/components/WhishlistContext';
 import ProductCard from '@/components/ProductCard';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
-const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
-const PEACH = '#F7B900';        // accent (gold) - empty-state icon, primary button
-const PEACH_WASH = '#F3E6F8';   // light lavender tint (loading placeholders)
-const PAPER = '#FFF5E8';        // page background (ivory)
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+const INK = '#0B0508';          // primary text
+const INK_SOFT = '#6B5A62';     // secondary text
+const PINK = '#FF4F9A';         // accent: empty-state icon, primary button
+const WASH = '#FFF0F6';         // light pink tint (loading placeholders)
+const PAPER = '#FFFFFF';        // page background
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
 export default function WishlistPage() {
@@ -68,19 +68,19 @@ export default function WishlistPage() {
       {loading && (
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-x-6 gap-y-10">
           {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="aspect-[3/4]" style={{ background: PEACH_WASH, borderRadius: '4px' }} />
+            <div key={i} className="aspect-[3/4]" style={{ background: WASH, borderRadius: '4px' }} />
           ))}
         </div>
       )}
 
       {!loading && products.length === 0 && (
         <div className="text-center py-20">
-          <Heart size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: PEACH, opacity: 0.6 }} />
+          <Heart size={28} strokeWidth={1.5} className="mx-auto mb-3" style={{ color: PINK, opacity: 0.6 }} />
           <p className="text-sm mb-5" style={{ color: INK_SOFT }}>Your wishlist is empty</p>
           <Link
             href="/"
             className="inline-block px-6 py-3 text-sm font-semibold transition-opacity active:opacity-80"
-            style={{ background: PEACH, color: INK, borderRadius: '4px' }}
+            style={{ background: PINK, color: INK, borderRadius: '4px' }}
           >
             Start Shopping
           </Link>

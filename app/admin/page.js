@@ -5,13 +5,13 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianG
 import { formatINR } from '@/lib/utils';
 import { IndianRupee, ShoppingCart, Package, AlertTriangle } from 'lucide-react';
 
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
-const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
-const GOLD = '#F7B900';         // accent (gold) - icons
-const LINE = '#D9B4E8';         // borders / dividers (lavender)
-const PAPER = '#FFF5E8';        // card background (ivory)
-const PURPLE = '#4B087A';       // royal purple (chart line, key numbers)
+// Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+const INK = '#0B0508';          // primary text
+const INK_SOFT = '#6B5A62';     // secondary text
+const PINK = '#FF4F9A';         // accent: icons, chart dot
+const LINE = '#F7A8C8';         // borders / dividers
+const PAPER = '#FFF0F6';        // card background
+const DEEP_PINK = '#C2185B';    // chart line, key numbers
 const RUST = '#B0503A';         // errors
 const FONT_SERIF = "Georgia, 'Times New Roman', serif";
 
@@ -19,7 +19,7 @@ function StatCell({ icon: Icon, label, value, sub }) {
   return (
     <div className="p-4 sm:p-5" style={{ background: PAPER }}>
       <div className="flex items-center gap-1.5 mb-2.5">
-        <Icon size={13} strokeWidth={1.75} style={{ color: GOLD }} />
+        <Icon size={13} strokeWidth={1.75} style={{ color: PINK }} />
         <p className="text-xs" style={{ color: INK_SOFT }}>{label}</p>
       </div>
       <p className="text-[22px] sm:text-[26px] leading-none" style={{ color: INK, fontFamily: FONT_SERIF }}>
@@ -34,7 +34,7 @@ function Panel({ title, icon: Icon, children }) {
   return (
     <section className="p-5" style={{ background: PAPER, border: `1px solid ${LINE}`, borderRadius: '2px' }}>
       <h2 className="flex items-center gap-2 text-sm mb-4" style={{ color: INK }}>
-        {Icon && <Icon size={15} strokeWidth={1.75} style={{ color: GOLD }} />}
+        {Icon && <Icon size={15} strokeWidth={1.75} style={{ color: PINK }} />}
         {title}
       </h2>
       {children}
@@ -165,10 +165,10 @@ export default function AdminDashboard() {
                 <Line
                   type="monotone"
                   dataKey="sales"
-                  stroke={PURPLE}
+                  stroke={DEEP_PINK}
                   strokeWidth={2}
                   dot={false}
-                  activeDot={{ r: 4, fill: GOLD, stroke: PAPER, strokeWidth: 2 }}
+                  activeDot={{ r: 4, fill: PINK, stroke: PAPER, strokeWidth: 2 }}
                 />
               </LineChart>
             </ResponsiveContainer>
@@ -189,7 +189,7 @@ export default function AdminDashboard() {
                   style={{ borderTop: i === 0 ? 'none' : `1px solid ${LINE}` }}
                 >
                   <span style={{ color: INK }}>{p.name}</span>
-                  <span className="shrink-0 font-medium" style={{ color: PURPLE }}>{p.soldCount} sold</span>
+                  <span className="shrink-0 font-medium" style={{ color: DEEP_PINK }}>{p.soldCount} sold</span>
                 </li>
               ))}
             </ul>

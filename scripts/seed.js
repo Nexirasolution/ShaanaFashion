@@ -79,7 +79,7 @@ async function main() {
         address: 'Beach Road, Cuddalore - 607001',
         shippingFee: 49,
         freeShippingAbove: 999,
-        seoTitle: 'Shaana Boutique | Cuddalore',
+        seoTitle: 'Shaana Boutique',
         seoDescription: 'Shop trendy fashion from Shaana Boutique, Beach Road, Cuddalore.'
       },
       // Remove old fields so they don't linger in the database

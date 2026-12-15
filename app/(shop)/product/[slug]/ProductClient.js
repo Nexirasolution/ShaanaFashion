@@ -22,17 +22,17 @@ import toast from 'react-hot-toast';
 const SizeChartModal = dynamic(() => import('@/components/SizeChartModal'), { ssr: false });
 const Lightbox = dynamic(() => import('@/components/Lightbox'), { ssr: false });
 
-// Design tokens: purple / gold / ivory system.
-// Theme: #4B087A (royal purple), #F7B900 (gold), #FFF5E8 (ivory), #24052F (deep plum), #D9B4E8 (lavender)
-const INK = '#24052F';          // primary text
-const INK_SOFT = '#7A6685';     // muted text (derived plum-gray)
-const PEACH = '#F7B900';        // accent (gold) - stars, dots, rings, icons, buttons
-const PEACH_WASH = '#F3E6F8';   // light lavender tint (image placeholder, badges)
-const LINE = '#D9B4E8';         // borders (lavender)
-const PAPER = '#FFF5E8';        // page background (ivory)
-const NEUTRAL = '#A894B3';      // strike-through prices, quiet text
-const PURPLE = '#4B087A';       // royal purple (labels, discount, outline buttons)
-const GOLD_DARK = '#8A6500';    // darker gold for readable warning text
+// Design tokens: Shaana Designer Boutique pink / black / white system.
+// Palette: #FF4F9A #C2185B #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+const INK = '#0B0508';          // primary text
+const INK_SOFT = '#6B5A62';     // secondary text
+const PINK = '#FF4F9A';         // accent: dots, rings, icons, buttons
+const WASH = '#FFF0F6';         // light pink tint (image placeholder, badges)
+const LINE = '#F7A8C8';         // borders
+const PAPER = '#FFFFFF';        // page background
+const NEUTRAL = '#A8949E';      // strike-through prices, quiet text
+const DEEP_PINK = '#C2185B';    // labels, discount, outline buttons
+const WARN = '#9C1250';         // darker pink for readable low-stock text
 
 // Gallery auto-advance. Off by default: with autoplay every visitor downloads
 // every product image one after another (more data, more image transformations)
@@ -304,7 +304,7 @@ export default function ProductClient({ data }) {
                 too far down. Desktop: same 4:5 box with rounded corners. */}
             <div
               className="relative -mx-5 sm:mx-0 w-auto sm:w-full aspect-[4/5] max-h-[65vh] sm:max-h-none overflow-hidden sm:rounded-[4px] touch-pan-y"
-              style={{ background: PEACH_WASH }}
+              style={{ background: WASH }}
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}
               onMouseEnter={() => setPaused(true)}
@@ -330,15 +330,15 @@ export default function ProductClient({ data }) {
                   aria-label={wished ? 'Remove from wishlist' : 'Save to wishlist'}
                   aria-pressed={wished}
                   className="w-9 h-9 flex items-center justify-center rounded-full active:scale-90 transition-transform"
-                  style={{ background: 'rgba(255,245,232,0.92)' }}
+                  style={{ background: 'rgba(255,255,255,0.92)' }}
                 >
-                  <Heart size={17} strokeWidth={1.6} style={{ color: wished ? PEACH : INK }} fill={wished ? PEACH : 'none'} />
+                  <Heart size={17} strokeWidth={1.6} style={{ color: wished ? PINK : INK }} fill={wished ? PINK : 'none'} />
                 </button>
                 <button
                   onClick={handleShare}
                   aria-label="Share"
                   className="w-9 h-9 flex items-center justify-center rounded-full active:scale-90 transition-transform"
-                  style={{ background: 'rgba(255,245,232,0.92)' }}
+                  style={{ background: 'rgba(255,255,255,0.92)' }}
                 >
                   <Share2 size={16} strokeWidth={1.6} style={{ color: INK }} />
                 </button>
@@ -346,32 +346,32 @@ export default function ProductClient({ data }) {
 
               {images.length > 1 && (
                 <>
-                  {/* Prev / next: always visible round buttons, turn purple on hover/press */}
+                  {/* Prev / next: always visible round buttons, turn pink on hover/press */}
                   <button
                     onClick={prevImage}
                     className="group absolute left-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full shadow-md transition active:scale-90 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                    style={{ background: 'rgba(255,245,232,0.95)', outlineColor: PEACH }}
+                    style={{ background: 'rgba(255,255,255,0.95)', outlineColor: PINK }}
                     aria-label="Previous image"
                   >
-                    <ChevronLeft size={20} strokeWidth={2} className="transition-colors group-hover:text-[#4B087A] group-active:text-[#4B087A]" style={{ color: INK }} />
+                    <ChevronLeft size={20} strokeWidth={2} className="transition-colors group-hover:text-[#C2185B] group-active:text-[#C2185B]" style={{ color: INK }} />
                   </button>
                   <button
                     onClick={nextImage}
                     className="group absolute right-2.5 top-1/2 -translate-y-1/2 z-10 w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full shadow-md transition active:scale-90 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
-                    style={{ background: 'rgba(255,245,232,0.95)', outlineColor: PEACH }}
+                    style={{ background: 'rgba(255,255,255,0.95)', outlineColor: PINK }}
                     aria-label="Next image"
                   >
-                    <ChevronRight size={20} strokeWidth={2} className="transition-colors group-hover:text-[#4B087A] group-active:text-[#4B087A]" style={{ color: INK }} />
+                    <ChevronRight size={20} strokeWidth={2} className="transition-colors group-hover:text-[#C2185B] group-active:text-[#C2185B]" style={{ color: INK }} />
                   </button>
 
                   <div
                     className="hidden sm:block absolute bottom-3 right-3 px-2 py-0.5 rounded-full text-[11px] font-medium tracking-wide"
-                    style={{ color: INK, background: 'rgba(255,245,232,0.85)' }}
+                    style={{ color: INK, background: 'rgba(255,255,255,0.85)' }}
                   >
                     {String(activeImage + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
                   </div>
 
-                  {/* Dots: tappable, active one is a long gold pill */}
+                  {/* Dots: tappable, active one is a long pink pill */}
                   <div className="absolute bottom-3 left-0 right-0 flex justify-center gap-1.5 z-10">
                     {images.map((_, i) => (
                       <button
@@ -386,8 +386,8 @@ export default function ProductClient({ data }) {
                           style={{
                             width: i === activeImage ? 20 : 7,
                             height: 7,
-                            background: i === activeImage ? PEACH : 'rgba(255,245,232,0.85)',
-                            boxShadow: '0 0 0 1px rgba(36,5,47,0.15)',
+                            background: i === activeImage ? PINK : 'rgba(255,255,255,0.85)',
+                            boxShadow: '0 0 0 1px rgba(11,5,8,0.15)',
                             transition: 'width .25s, background .25s',
                           }}
                         />
@@ -410,7 +410,7 @@ export default function ProductClient({ data }) {
                     style={{
                       opacity: i === activeImage ? 1 : 0.5,
                       borderRadius: '3px',
-                      boxShadow: i === activeImage ? `0 0 0 2px ${PEACH}` : 'none',
+                      boxShadow: i === activeImage ? `0 0 0 2px ${PINK}` : 'none',
                     }}
                   >
                     <Image src={img} alt="" fill sizes="48px" quality={50} className="object-cover" />
@@ -424,7 +424,7 @@ export default function ProductClient({ data }) {
           {/* ── Details ── */}
           <div className="flex flex-col">
             {product.category?.name && (
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] mb-1.5 sm:mb-2" style={{ color: PURPLE }}>
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] mb-1.5 sm:mb-2" style={{ color: DEEP_PINK }}>
                 {product.category.name}
               </p>
             )}
@@ -439,14 +439,14 @@ export default function ProductClient({ data }) {
             {product.isReadyToShip && (
               <span
                 className="inline-block mt-2 sm:mt-2.5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide w-fit"
-                style={{ background: PEACH_WASH, color: PURPLE, borderRadius: '4px' }}
+                style={{ background: WASH, color: DEEP_PINK, borderRadius: '4px' }}
               >
                 Ready to Ship
               </span>
             )}
 
             {/* <div className="flex items-center gap-1.5 mt-1.5 sm:mt-2.5 text-sm" style={{ color: INK_SOFT }}>
-              <Star size={13} strokeWidth={1.5} style={{ fill: PEACH, color: PEACH }} />
+              <Star size={13} strokeWidth={1.5} style={{ fill: PINK, color: PINK }} />
               <span style={{ color: INK }}>{product.rating?.toFixed?.(1) ?? product.rating}</span>
               <span>· {product.reviewCount} reviews</span>
             </div> */}
@@ -462,13 +462,13 @@ export default function ProductClient({ data }) {
                 </span>
               )}
               {discount > 0 && (
-                <span className="text-xs font-medium" style={{ color: PURPLE }}>
+                <span className="text-xs font-medium" style={{ color: DEEP_PINK }}>
                   {discount}% off
                 </span>
               )}
             </div>
             {useDiscount && (
-              <p className="text-xs mt-1 font-medium" style={{ color: PURPLE }}>
+              <p className="text-xs mt-1 font-medium" style={{ color: DEEP_PINK }}>
                 Discount offer price
               </p>
             )}
@@ -537,7 +537,7 @@ export default function ProductClient({ data }) {
                 </button>
               </div>
               {lowStockLeft && (
-                <span className="text-xs font-medium" style={{ color: GOLD_DARK }}>Only {lowStockLeft} left</span>
+                <span className="text-xs font-medium" style={{ color: WARN }}>Only {lowStockLeft} left</span>
               )}
               {sizeOutOfStock && (
                 <span className="text-xs" style={{ color: INK_SOFT }}>Out of stock</span>
@@ -550,7 +550,7 @@ export default function ProductClient({ data }) {
                 onClick={handleBuyNow}
                 disabled={sizeOutOfStock}
                 className="w-full flex items-center justify-center gap-2 font-semibold py-3.5 transition-opacity active:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{ background: PEACH, color: INK, borderRadius: '4px' }}
+                style={{ background: PINK, color: INK, borderRadius: '4px' }}
               >
                 <Zap size={16} fill={INK} /> {sizeOutOfStock ? 'Out of Stock' : 'Buy Now'}
               </button>
@@ -558,7 +558,7 @@ export default function ProductClient({ data }) {
                 onClick={handleAddToCart}
                 disabled={sizeOutOfStock}
                 className="w-full flex items-center justify-center gap-2 font-medium py-3.5 transition-opacity active:opacity-70 disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{ border: `1px solid ${PURPLE}`, color: PURPLE, background: PAPER, borderRadius: '4px' }}
+                style={{ border: `1px solid ${DEEP_PINK}`, color: DEEP_PINK, background: PAPER, borderRadius: '4px' }}
               >
                 <ShoppingBag size={15} /> {sizeOutOfStock ? 'Out of Stock' : 'Add to Cart'}
               </button>
@@ -587,7 +587,7 @@ export default function ProductClient({ data }) {
               {reviews.map((r) => (
                 <div key={r._id} className="pt-5" style={{ borderTop: `1px solid ${LINE}` }}>
                   <div className="flex items-center gap-1 mb-2 text-xs" style={{ color: INK_SOFT }}>
-                    <Star size={12} strokeWidth={1.5} style={{ fill: PEACH, color: PEACH }} />
+                    <Star size={12} strokeWidth={1.5} style={{ fill: PINK, color: PINK }} />
                     <span style={{ color: INK }}>{r.rating}</span>
                     {r.isVerifiedPurchase && (
                       <span className="ml-1" style={{ color: NEUTRAL }}>· Verified purchase</span>
@@ -605,7 +605,7 @@ export default function ProductClient({ data }) {
                           key={i}
                           onClick={() => setLightboxImg(img)}
                           className="relative w-14 h-14 overflow-hidden shrink-0"
-                          style={{ borderRadius: '3px', background: PEACH_WASH }}
+                          style={{ borderRadius: '3px', background: WASH }}
                         >
                           <Image src={img} alt="" fill className="object-cover" sizes="56px" quality={50} />
                         </button>
@@ -654,7 +654,7 @@ export default function ProductClient({ data }) {
             onClick={handleAddToCart}
             disabled={sizeOutOfStock}
             className="flex-1 flex items-center justify-center gap-1.5 font-medium py-2.5 text-sm disabled:opacity-40"
-            style={{ border: `1px solid ${PURPLE}`, color: PURPLE, background: PAPER, borderRadius: '4px' }}
+            style={{ border: `1px solid ${DEEP_PINK}`, color: DEEP_PINK, background: PAPER, borderRadius: '4px' }}
           >
             <ShoppingBag size={15} /> Cart
           </button>
@@ -662,7 +662,7 @@ export default function ProductClient({ data }) {
             onClick={handleBuyNow}
             disabled={sizeOutOfStock}
             className="flex-1 flex items-center justify-center gap-1.5 font-semibold py-2.5 text-sm disabled:opacity-40"
-            style={{ background: PEACH, color: INK, borderRadius: '4px' }}
+            style={{ background: PINK, color: INK, borderRadius: '4px' }}
           >
             <Zap size={15} fill={INK} /> {sizeOutOfStock ? 'Sold out' : 'Buy now'}
           </button>

@@ -5,16 +5,18 @@
 :root {
   /* Fonts (--font-display and --font-body are set by next/font in layout.js) */
 
-  /* Brand palette: #4B087A #F7B900 #FFF5E8 #24052F #D9B4E8 */
-  --brand-purple: #4B087A;         /* primary (royal purple) */
-  --brand-purple-dark: #36055A;    /* primary hover (darker shade of purple) */
-  --brand-gold: #F7B900;           /* buttons and premium details */
-  --brand-gold-dark: #D9A000;      /* gold hover (darker shade) */
-  --brand-gold-text: #8A6500;      /* text-safe gold for use on ivory */
-  --brand-ivory: #FFF5E8;          /* page background */
-  --brand-lavender: #D9B4E8;       /* borders, soft fills */
-  --brand-lavender-light: #F3E6F8; /* wash fill (light tint of lavender) */
-  --brand-ink: #24052F;            /* text */
+  /* Shaana Designer Boutique palette: #FF4F9A #C2185B #0B0508 #FFFFFF #FFF0F6 #F7A8C8
+     NOTE: variable names kept (purple/gold) so existing references keep working.
+     --brand-purple is now the deep pink, --brand-gold is now the bright pink. */
+  --brand-purple: #C2185B;         /* primary (deep pink) */
+  --brand-purple-dark: #9C1250;    /* primary hover (darker deep pink) */
+  --brand-gold: #FF4F9A;           /* buttons and accents (logo pink) */
+  --brand-gold-dark: #F03A88;      /* button hover (darker pink) */
+  --brand-gold-text: #9C1250;      /* text-safe pink for use on white */
+  --brand-ivory: #FFFFFF;          /* page background */
+  --brand-lavender: #F7A8C8;       /* borders, soft fills (soft pink) */
+  --brand-lavender-light: #FFF0F6; /* wash fill (very light pink) */
+  --brand-ink: #0B0508;            /* text (near-black) */
 
   --brand-border: var(--brand-lavender);
 
@@ -43,7 +45,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Scrollbar: gold thumb on ivory track */
+/* Scrollbar: pink thumb on white track */
 ::-webkit-scrollbar {
   height: 6px;
   width: 6px;
@@ -52,7 +54,7 @@ body {
   background: var(--brand-ivory);
 }
 ::-webkit-scrollbar-thumb {
-  background: #F7B90099;
+  background: #FF4F9A99;
   border-radius: 10px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -62,7 +64,7 @@ body {
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-/* Primary button: solid gold with deep plum text, flat minimalist radius */
+/* Primary button: solid pink with near-black text, flat minimalist radius */
 .btn-primary {
   background: var(--brand-gold);
   color: var(--brand-ink);
@@ -99,7 +101,7 @@ body {
   border-color: var(--brand-purple);
 }
 
-/* Outline button: purple border, flips to solid purple on hover */
+/* Outline button: deep pink border, flips to solid deep pink on hover */
 .btn-outline {
   border: 1px solid var(--brand-purple);
   color: var(--brand-purple);
@@ -116,7 +118,7 @@ body {
   color: var(--brand-ivory);
 }
 
-/* Soft secondary button (lavender-wash fill) */
+/* Soft secondary button (light pink fill) */
 .btn-gold {
   background: var(--brand-lavender-light);
   color: var(--brand-purple);

@@ -3,17 +3,17 @@
 import { useState } from 'react';
 import { Check, X, Undo2 } from 'lucide-react';
 
-// Same tokens as AdminShell
-const INK = '#24052F';       // deep plum text
-const INK_SOFT = '#7A6685';  // muted plum-gray secondary text
-const PURPLE = '#4B087A';    // royal purple (primary)
-const GOLD = '#F7B900';      // buttons and premium details
-const LINE = '#D9B4E8';      // lavender borders
-const PAPER = '#FFF5E8';     // ivory
+// Same tokens as AdminShell (Shaana Designer Boutique palette)
+const INK = '#0B0508';        // main text
+const INK_SOFT = '#6B5A62';   // muted secondary text
+const DEEP_PINK = '#C2185B';  // primary
+const PINK = '#FF4F9A';       // buttons and accents
+const LINE = '#F7A8C8';       // soft pink borders
+const PAPER = '#FFF0F6';      // light pink card background
 
 const RISK = {
-  low: { label: 'Low risk', bg: '#EFE0F7', fg: PURPLE },
-  medium: { label: 'Medium risk', bg: '#FFF0C2', fg: '#7A5A00' },
+  low: { label: 'Low risk', bg: '#FCE4EE', fg: DEEP_PINK },
+  medium: { label: 'Medium risk', bg: '#FFD9E8', fg: '#7A0E3F' },
   high: { label: 'High risk', bg: '#F7DEDB', fg: '#A33' },
 };
 
@@ -67,7 +67,7 @@ export default function ProposalCard({ initial }) {
     >
       <div className="px-3 py-2.5">
         <div className="flex items-start justify-between gap-2">
-          <p className="font-medium" style={{ color: PURPLE }}>
+          <p className="font-medium" style={{ color: DEEP_PINK }}>
             {a.summary}
           </p>
           <span
@@ -101,7 +101,7 @@ export default function ProposalCard({ initial }) {
               disabled={busy}
               onClick={() => decide('approve')}
               className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
-              style={{ borderRadius: 4, background: GOLD, color: INK, opacity: busy ? 0.6 : 1 }}
+              style={{ borderRadius: 4, background: PINK, color: INK, opacity: busy ? 0.6 : 1 }}
             >
               <Check size={14} /> Approve &amp; apply
             </button>
@@ -121,7 +121,7 @@ export default function ProposalCard({ initial }) {
           <>
             <span
               className="text-xs font-medium"
-              style={{ color: a.status === 'executed' ? PURPLE : a.status === 'failed' ? '#A33' : INK_SOFT }}
+              style={{ color: a.status === 'executed' ? DEEP_PINK : a.status === 'failed' ? '#A33' : INK_SOFT }}
             >
               {STATUS_LABEL[a.status] || a.status}
               {a.decidedBy && a.status !== 'expired' ? ` by ${a.decidedBy}` : ''}
