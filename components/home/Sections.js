@@ -68,7 +68,7 @@ export function Bestsellers({ products }) {
   return (
     <section className="bg-[#F8C8DC] py-16">
       <div className="max-w-6xl mx-auto px-4">
-        <Head title="Bestsellers" note="Ranked by pieces ordered" href="/products" cta="See all products" />
+        <Head title="Bestsellers" note="The styles our customers pick most" href="/products" cta="See all products" />
         <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
           {products.map((p, i) => (
             <li key={p._id} className="flex items-end">
@@ -88,7 +88,7 @@ export function TopSellers({ products }) {
   const place = ['md:order-2', 'md:order-1 md:mt-16', 'md:order-3 md:mt-28'];
   return (
     <section className="max-w-4xl mx-auto px-4 py-16">
-      <Head title="Top sellers this month" note="Most ordered in the last 30 days" />
+      <Head title="Top sellers" />
       <div className="grid grid-cols-2 md:grid-cols-3 gap-5 items-start">
         {products.slice(0, 3).map((p, i) => (
           <div key={p._id} className={`${place[i]} ${i === 0 ? 'col-span-2 md:col-span-1' : ''}`}>

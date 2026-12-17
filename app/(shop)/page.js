@@ -6,7 +6,7 @@ import Combo from '@/models/Combo';
 import Category from '@/models/Category';
 import Settings from '@/models/Settings';
 import Reel from '@/models/Reel';
-import Order from '@/models/Order'; // assumed: { items: [{ product, quantity }], status, createdAt }
+import Link from 'next/link';
 import BannerCarousel from '@/components/BannerCarousel';
 import ReviewSection from '@/components/ReviewSection';
 import LiveSection from '@/components/LiveSection';
@@ -16,31 +16,35 @@ import { liveDiscountQuery } from '@/lib/discount';
 
 export const revalidate = 600;
 
-// Products ordered most, optionally only since a given date
-async function mostOrdered(limit, since) {
-  const match = { status: { $nin: ['cancelled', 'Cancelled', 'returned', 'Returned'] } };
-  if (since) match.createdAt = { $gte: since };
-  const ranked = await Order.aggregate([
-    { $match: match },
-    { $unwind: '$items' },
-    { $match: { 'items.product': { $ne: null } } },
-    { $group: { _id: '$items.product', sold: { $sum: '$items.quantity' } } },
-    { $sort: { sold: -1, _id: 1 } },
-    { $limit: 40 },
-  ]);
-  const found = await Product.find({ _id: { $in: ranked.map((r) => r._id) }, isActive: true, isActiveSeller: true }).lean();
-  const byId = new Map(found.map((p) => [String(p._id), p]));
-  return ranked.map((r) => byId.get(String(r._id))).filter(Boolean).slice(0, limit);
+const newest = (filter, limit) =>
+  Product.find({ isActive: true, ...filter }).sort({ createdAt: -1 }).limit(limit).lean();
+
+// Same rule as /api/products?flag=newarrival: last 30 days, else 90, else any
+async function newArrivals(limit) {
+  for (const days of [30, 90]) {
+    const cutoff = new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+    const found = await newest({ createdAt: { $gte: cutoff } }, limit);
+    if (found.length) return found;
+  }
+  return newest({}, limit);
+}
+
+const mostSold = (filter, limit) =>
+  Product.find({ isActive: true, ...filter }).sort({ soldCount: -1, createdAt: -1 }).limit(limit).lean();
+
+// Admin-ticked bestsellers; if none are ticked, products with the most sales
+async function bestsellers(limit) {
+  const ticked = await mostSold({ isBestSeller: true }, limit);
+  return ticked.length ? ticked : mostSold({ soldCount: { $gt: 0 } }, limit);
 }
 
 async function getData() {
   await dbConnect();
-  const monthAgo = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const data = await Promise.all([
     Banner.find({ isActive: true }).sort({ sortOrder: 1 }).lean(),
-    Product.find({ isActive: true, isActiveSeller: true }).sort({ createdAt: -1 }).limit(8).lean(),
-    mostOrdered(4),
-    mostOrdered(3, monthAgo),
+    newArrivals(8),
+    bestsellers(4),
+    mostSold({ isTopSeller: true }, 3),
     Product.find({ isActive: true, ...liveDiscountQuery() }).sort({ createdAt: -1 }).limit(4).lean(),
     Review.find({ isApproved: true, isFeatured: true }).populate('product', 'name').limit(10).lean(),
     Combo.find({ isActive: true }).limit(5).lean(),
@@ -67,6 +71,15 @@ export default async function HomePage() {
       <Combos combos={combos} />
       <ReviewSection reviews={reviews} />
       <ReelsSection reels={reels} /> */}
+
+      <div className="px-4 py-16 text-center">
+        <Link
+          href="/products"
+          className="inline-block rounded-full bg-[#C2185B] px-10 py-4 text-sm font-bold text-white transition-colors hover:bg-[#3D0A24]"
+        >
+          Explore all collections
+        </Link>
+      </div>
     </div>
   );
 }

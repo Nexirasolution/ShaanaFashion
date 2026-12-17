@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
+import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { Star, ShoppingBag, Zap, Heart, Share2, ChevronLeft, ChevronRight } from 'lucide-react';
 import { formatINR } from '@/lib/utils';
@@ -293,7 +294,7 @@ export default function ProductClient({ data }) {
   const handleBuyNow = () => { if (validateAndAdd()) router.push('/checkout'); };
 
   return (
-    <div className={`${body.className} ${display.variable}`} style={{ background: PAPER }}>
+    <div className={`${body.className} ${display.variable}`} style={{ background: '#FFF7FA' }}>
       <div className="max-w-5xl mx-auto px-5 sm:px-8 pt-4 sm:pt-16 pb-24 sm:pb-20">
         <div className="grid sm:grid-cols-2 gap-4 sm:gap-16">
 
@@ -303,7 +304,7 @@ export default function ProductClient({ data }) {
                 at 65vh so the whole photo shows without pushing the buy options
                 too far down. Desktop: same 4:5 box with rounded corners. */}
             <div
-              className="relative -mx-5 sm:mx-0 w-auto sm:w-full aspect-[4/5] max-h-[65vh] sm:max-h-none overflow-hidden sm:rounded-[4px] touch-pan-y"
+              className="relative -mx-5 sm:mx-0 w-auto sm:w-full aspect-[4/5] max-h-[65vh] sm:max-h-none overflow-hidden sm:rounded-t-[64px] sm:rounded-b-2xl touch-pan-y"
               style={{ background: WASH }}
               onTouchStart={onTouchStart}
               onTouchEnd={onTouchEnd}
@@ -324,7 +325,7 @@ export default function ProductClient({ data }) {
               )}
 
               {/* Like / share, overlaid top-right on the image (all screen sizes) */}
-              <div className="absolute top-3 right-3 z-10 flex flex-col gap-2">
+              <div className="absolute top-5 right-5 z-10 flex flex-col gap-2">
                 <button
                   onClick={handleWish}
                   aria-label={wished ? 'Remove from wishlist' : 'Save to wishlist'}
@@ -409,7 +410,7 @@ export default function ProductClient({ data }) {
                     className="relative w-12 h-[60px] overflow-hidden shrink-0 transition-all hover:opacity-100"
                     style={{
                       opacity: i === activeImage ? 1 : 0.5,
-                      borderRadius: '3px',
+                      borderRadius: '10px',
                       boxShadow: i === activeImage ? `0 0 0 2px ${PINK}` : 'none',
                     }}
                   >
@@ -424,14 +425,14 @@ export default function ProductClient({ data }) {
           {/* ── Details ── */}
           <div className="flex flex-col">
             {product.category?.name && (
-              <p className="text-[11px] font-medium uppercase tracking-[0.18em] mb-1.5 sm:mb-2" style={{ color: DEEP_PINK }}>
+              <p className="text-sm font-bold mb-1.5 sm:mb-2" style={{ color: DEEP_PINK }}>
                 {product.category.name}
               </p>
             )}
 
             <h1
-              className={`${display.className} text-[20px] sm:text-[32px] leading-[1.15]`}
-              style={{ color: INK, fontWeight: 400, letterSpacing: '-0.01em' }}
+              className="text-2xl sm:text-4xl leading-tight"
+              style={{ color: '#3D0A24', fontFamily: "Georgia, 'Times New Roman', serif" }}
             >
               {product.name}
             </h1>
@@ -439,7 +440,7 @@ export default function ProductClient({ data }) {
             {product.isReadyToShip && (
               <span
                 className="inline-block mt-2 sm:mt-2.5 px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide w-fit"
-                style={{ background: WASH, color: DEEP_PINK, borderRadius: '4px' }}
+                style={{ background: WASH, color: DEEP_PINK, borderRadius: '999px' }}
               >
                 Ready to Ship
               </span>
@@ -451,7 +452,7 @@ export default function ProductClient({ data }) {
               <span>· {product.reviewCount} reviews</span>
             </div> */}
 
-            <div className="flex items-baseline gap-3 mt-3 sm:mt-6">
+            <div className="flex flex-wrap items-baseline gap-3 mt-3 sm:mt-6 rounded-2xl bg-[#FFF0F6] px-4 py-3">
               <span className={`${display.className} text-[22px] sm:text-[26px]`} style={{ color: INK, fontWeight: 500 }}>
                 {showFrom && <span className="text-xs font-normal mr-1.5" style={{ color: INK_SOFT }}>From</span>}
                 {formatINR(unitPrice)}
@@ -550,15 +551,15 @@ export default function ProductClient({ data }) {
                 onClick={handleBuyNow}
                 disabled={sizeOutOfStock}
                 className="w-full flex items-center justify-center gap-2 font-semibold py-3.5 transition-opacity active:opacity-80 disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{ background: PINK, color: INK, borderRadius: '4px' }}
+                style={{ background: DEEP_PINK, color: PAPER, borderRadius: '999px' }}
               >
-                <Zap size={16} fill={INK} /> {sizeOutOfStock ? 'Out of Stock' : 'Buy Now'}
+                <Zap size={16} fill={PAPER} /> {sizeOutOfStock ? 'Out of Stock' : 'Buy Now'}
               </button>
               <button
                 onClick={handleAddToCart}
                 disabled={sizeOutOfStock}
                 className="w-full flex items-center justify-center gap-2 font-medium py-3.5 transition-opacity active:opacity-70 disabled:opacity-40 disabled:cursor-not-allowed"
-                style={{ border: `1px solid ${DEEP_PINK}`, color: DEEP_PINK, background: PAPER, borderRadius: '4px' }}
+                style={{ border: `1px solid ${DEEP_PINK}`, color: DEEP_PINK, background: PAPER, borderRadius: '999px' }}
               >
                 <ShoppingBag size={15} /> {sizeOutOfStock ? 'Out of Stock' : 'Add to Cart'}
               </button>
@@ -566,7 +567,7 @@ export default function ProductClient({ data }) {
 
             {product.description && (
               <div className="mt-6 pt-6 sm:mt-8 sm:pt-8 text-sm leading-relaxed" style={{ color: INK_SOFT, borderTop: `1px solid ${LINE}` }}>
-                <h3 className="text-[11px] font-medium uppercase tracking-[0.18em] mb-3" style={{ color: INK }}>
+                <h3 className="text-base font-bold mb-3" style={{ color: INK }}>
                   Description
                 </h3>
                 <p className="whitespace-pre-wrap break-words">{product.description}</p>
@@ -580,7 +581,7 @@ export default function ProductClient({ data }) {
         {/* Reviews: content-visibility skips rendering work until scrolled near */}
         {/* {reviews?.length > 0 && (
           <div className="mt-20 sm:mt-28" style={{ contentVisibility: 'auto', containIntrinsicSize: '0 600px' }}>
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] mb-8" style={{ color: INK }}>
+            <h2 className="font-serif text-3xl sm:text-4xl mb-8" style={{ color: INK }}>
               Customer Reviews
             </h2>
             <div className="grid sm:grid-cols-2 gap-x-12 gap-y-8">
@@ -605,7 +606,7 @@ export default function ProductClient({ data }) {
                           key={i}
                           onClick={() => setLightboxImg(img)}
                           className="relative w-14 h-14 overflow-hidden shrink-0"
-                          style={{ borderRadius: '3px', background: WASH }}
+                          style={{ borderRadius: '10px', background: WASH }}
                         >
                           <Image src={img} alt="" fill className="object-cover" sizes="56px" quality={50} />
                         </button>
@@ -623,7 +624,7 @@ export default function ProductClient({ data }) {
         {/* Related */}
         {related?.length > 0 && (
           <div className="mt-20 sm:mt-28" style={{ contentVisibility: 'auto', containIntrinsicSize: '0 500px' }}>
-            <h2 className="text-[11px] font-medium uppercase tracking-[0.18em] mb-8" style={{ color: INK }}>
+            <h2 className="font-serif text-3xl sm:text-4xl mb-8" style={{ color: INK }}>
               You may also like
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-6 gap-y-10">
@@ -631,6 +632,12 @@ export default function ProductClient({ data }) {
             </div>
           </div>
         )}
+      </div>
+
+      <div className="px-4 pb-28 sm:pb-16 text-center">
+        <Link href="/products" className="inline-block rounded-full bg-[#C2185B] px-10 py-4 text-sm font-bold text-white hover:bg-[#3D0A24]">
+          Explore all collections
+        </Link>
       </div>
 
       {/* Sticky mobile buy bar: portaled to <body> so no ancestor breaks fixed positioning */}
@@ -654,7 +661,7 @@ export default function ProductClient({ data }) {
             onClick={handleAddToCart}
             disabled={sizeOutOfStock}
             className="flex-1 flex items-center justify-center gap-1.5 font-medium py-2.5 text-sm disabled:opacity-40"
-            style={{ border: `1px solid ${DEEP_PINK}`, color: DEEP_PINK, background: PAPER, borderRadius: '4px' }}
+            style={{ border: `1px solid ${DEEP_PINK}`, color: DEEP_PINK, background: PAPER, borderRadius: '999px' }}
           >
             <ShoppingBag size={15} /> Cart
           </button>
@@ -662,9 +669,9 @@ export default function ProductClient({ data }) {
             onClick={handleBuyNow}
             disabled={sizeOutOfStock}
             className="flex-1 flex items-center justify-center gap-1.5 font-semibold py-2.5 text-sm disabled:opacity-40"
-            style={{ background: PINK, color: INK, borderRadius: '4px' }}
+            style={{ background: DEEP_PINK, color: PAPER, borderRadius: '999px' }}
           >
-            <Zap size={15} fill={INK} /> {sizeOutOfStock ? 'Sold out' : 'Buy now'}
+            <Zap size={15} fill={PAPER} /> {sizeOutOfStock ? 'Sold out' : 'Buy now'}
           </button>
         </div>,
         document.body
