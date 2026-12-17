@@ -56,7 +56,7 @@ export default async function HomePage() {
 
   return (
     <div className="overflow-x-hidden bg-[#FFF7FA]">
-      <h1 className="sr-only">The Tirupur Clothing Hub</h1>
+      {/* <h1 className="sr-only">The Tirupur Clothing Hub</h1> */}
       <BannerCarousel banners={banners} />
       {/* <LiveSection streams={settings?.liveStreams || null} /> */}
       <Categories items={categories} />
