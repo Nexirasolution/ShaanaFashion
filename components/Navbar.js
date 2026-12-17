@@ -455,7 +455,7 @@ export default function Navbar({ categories = [], products = [], whatsappNumber 
               <div className="relative w-14 h-14 sm:w-20 sm:h-20 rounded-full overflow-hidden">
                 {/* `sizes` stops Next from generating huge srcset variants for a small logo */}
                 <Image
-                  src="/logo.jpeg"
+                  src="/logo.png"
                   alt={STORE_NAME}
                   fill
                   sizes="(min-width: 640px) 80px, 56px"
